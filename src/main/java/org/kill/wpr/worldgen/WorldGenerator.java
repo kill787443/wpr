@@ -4,6 +4,10 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.structure.StructurePlacementData;
+import net.minecraft.structure.StructureTemplate;
+import net.minecraft.structure.StructureTemplateManager;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.ChunkRegion;
@@ -21,6 +25,7 @@ import net.minecraft.world.gen.chunk.VerticalBlockSample;
 import net.minecraft.world.gen.noise.NoiseConfig;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 // what kind of java is this
@@ -65,9 +70,11 @@ public class WorldGenerator extends ChunkGenerator {
 
     @Override
     public CompletableFuture<Chunk> populateNoise(Blender blender, NoiseConfig noiseConfig, StructureAccessor structureAccessor, Chunk chunk) {
-        for (int i = 0; i < 16; i++) {
-            for (int o = 0; o < 16; o++) {
-                chunk.setBlockState(new BlockPos(i, 0, o), Blocks.STONE.getDefaultState(), false);
+        System.out.println("!!! I AM GENERATING A CHUNK !!!");
+
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                chunk.setBlockState(new BlockPos(x, 39, z), Blocks.BEDROCK.getDefaultState(), false);
             }
         }
 
@@ -86,7 +93,7 @@ public class WorldGenerator extends ChunkGenerator {
 
     @Override
     public int getHeight(int x, int z, Heightmap.Type heightmap, HeightLimitView world, NoiseConfig noiseConfig) {
-        return 40;
+        return 256;
     }
 
     @Override
@@ -101,8 +108,13 @@ public class WorldGenerator extends ChunkGenerator {
 
     @Override
     public void generateFeatures(StructureWorldAccess world, Chunk chunk, StructureAccessor structureAccessor) {
-        // what the fuck is this why did i make this can anyone finish this thing
+        ServerWorld sw = world.toServerWorld();
+        BlockPos chunkStart = new BlockPos(chunk.getPos().getStartX(), 40, chunk.getPos().getStartZ());
+        Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(Identifier.of("wpr", "grid_common"));
 
-        Identifier dimension = world.toServerWorld().getRegistryKey().getValue();
+        template.ifPresent(t -> {
+            t.place(world, chunkStart, chunkStart, new StructurePlacementData(), sw.getRandom(), 2);
+        });
+
     }
 }
