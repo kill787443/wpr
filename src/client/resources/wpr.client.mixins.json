@@ -1,9 +1,10 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "org.kill.wpr.mixin.client",
+  "package": "org.kill.wpr.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "fuckthiswarning.LifecycleMixin"
   ],
   "injectors": {
     "defaultRequire": 1
