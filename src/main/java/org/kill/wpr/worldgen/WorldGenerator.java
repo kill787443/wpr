@@ -2,12 +2,10 @@ package org.kill.wpr.worldgen;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.structure.StructurePlacementData;
 import net.minecraft.structure.StructureTemplate;
-import net.minecraft.structure.StructureTemplateManager;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.ChunkRegion;
@@ -27,6 +25,7 @@ import net.minecraft.world.gen.noise.NoiseConfig;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicReference;
 
 // what kind of java is this
 
@@ -109,12 +108,36 @@ public class WorldGenerator extends ChunkGenerator {
     @Override
     public void generateFeatures(StructureWorldAccess world, Chunk chunk, StructureAccessor structureAccessor) {
         ServerWorld sw = world.toServerWorld();
+        Identifier dimension = sw.getRegistryKey().getValue();
+        List<Room> rooms = GeneratorLoader.ROOM_MAP.get(dimension);
         BlockPos chunkStart = new BlockPos(chunk.getPos().getStartX(), 40, chunk.getPos().getStartZ());
-        Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(Identifier.of("wpr", "grid_common"));
+        //Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(Identifier.of("wpr", "grid_common"));
+        long chunkSeed = world.getSeed() ^ (long)chunk.getPos().x * 341873128712L + (long)chunk.getPos().z * 132897987541L;
+        net.minecraft.util.math.random.Random random = net.minecraft.util.math.random.Random.create(chunkSeed);
+        AtomicReference<Room> winner = new AtomicReference<>();
 
-        template.ifPresent(t -> {
-            t.place(world, chunkStart, chunkStart, new StructurePlacementData(), sw.getRandom(), 2);
-        });
+        for (Room room : rooms) {
+            // get the template for the room
+            Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(room.structure());
 
+            template.ifPresent(t -> {
+                if (room.chance() == 0) {
+                    // base room
+                    winner.set(room);
+                } else {
+                    // rlling rooms: 1 in X chance
+                    if (random.nextInt(room.chance()) == 0) {
+                        winner.set(room);
+                    }
+                }
+            });
+        }
+
+        if (winner.get() != null) {
+            Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(winner.get().structure());
+            template.ifPresent(t -> {
+                t.place(world, chunkStart, chunkStart, new StructurePlacementData(), random, 2);
+            });
+        }
     }
 }
