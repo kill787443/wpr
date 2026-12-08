@@ -21,7 +21,6 @@
     ]
   },
   "mixins": [
-    "wpr.mixins.json",
     {
       "config": "wpr.client.mixins.json",
       "environment": "client"

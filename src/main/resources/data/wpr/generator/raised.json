@@ -2,5 +2,5 @@
   { "structure": "wpr:raised_common", "chance": 0 },
   { "structure": "wpr:raised_common2", "chance": 5 },
   { "structure": "wpr:raised_rare_base", "chance": 25 },
-  { "structure": "wpr:raised_overworldtp_temporary", "chance": 100 }
+  { "structure": "wpr:raised_overworldtp", "chance": 100 }
 ]

@@ -1,10 +1,10 @@
 {
-  "type": "wpr:bye",
+  "type": "wpr:pure",
   "generator": {
     "type": "wpr:never",
     "biome_source": {
       "type": "minecraft:fixed",
-      "biome": "wpr:nowhere"
+      "biome": "wpr:spotless"
     }
   }
 }
