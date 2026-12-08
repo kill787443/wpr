@@ -13,7 +13,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
-          java-version: '21' # Change to 17 or 8 depending on your Minecraft version
+          java-version: '25' # Change to 17 or 8 depending on your Minecraft version
           distribution: 'temurin'
 
       - name: Setup Gradle
