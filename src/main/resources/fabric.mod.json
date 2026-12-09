@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "wpr",
   "version": "${version}",
-  "name": "wpr",
+  "name": "white point:reimagined.",
   "description": "where are you right now",
   "authors": [],
   "contact": {},
@@ -29,6 +29,7 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
-    "minecraft": "${minecraft_version}"
+    "minecraft": "${minecraft_version}",
+    "geckolib": ">=4.9.6"
   }
 }

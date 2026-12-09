@@ -1,10 +1,31 @@
 package org.kill.wpr.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.Identifier;
+import net.minecraft.world.World;
+import org.ladysnake.satin.api.event.ShaderEffectRenderCallback;
+import org.ladysnake.satin.api.managed.ManagedShaderEffect;
+import org.ladysnake.satin.api.managed.ShaderEffectManager;
+
+import java.util.Objects;
 
 public class WprClient implements ClientModInitializer {
+    private static final ManagedShaderEffect GRAYSCALE =
+            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/grayscale.json"));
+
+    private static final ManagedShaderEffect BW =
+            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/sbw.json"));
 
     @Override
     public void onInitializeClient() {
+        ShaderEffectRenderCallback.EVENT.register(tickDelta -> {
+            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "nostalgia"))) {
+                GRAYSCALE.render(tickDelta);
+            }
+            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "infested"))) {
+                BW.render(tickDelta);
+            }
+        });
     }
 }

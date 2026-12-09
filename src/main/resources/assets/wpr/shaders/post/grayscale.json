@@ -1,0 +1,17 @@
+{
+  "targets": [
+    "swap"
+  ],
+  "passes": [
+    {
+      "name": "wpr:grayscale",
+      "intarget": "minecraft:main",
+      "outtarget": "swap"
+    },
+    {
+      "name": "wpr:grayscale",
+      "intarget": "swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

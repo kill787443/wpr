@@ -22,6 +22,7 @@ import net.minecraft.world.gen.chunk.ChunkGenerator;
 import net.minecraft.world.gen.chunk.VerticalBlockSample;
 import net.minecraft.world.gen.noise.NoiseConfig;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -101,40 +102,52 @@ public class WorldGenerator extends ChunkGenerator {
     }
 
     @Override
-    public void getDebugHudText(List<String> text, NoiseConfig noiseConfig, BlockPos pos) {
-
-    }
+    public void getDebugHudText(List<String> text, NoiseConfig noiseConfig, BlockPos pos) {}
 
     @Override
     public void generateFeatures(StructureWorldAccess world, Chunk chunk, StructureAccessor structureAccessor) {
         ServerWorld sw = world.toServerWorld();
         Identifier dimension = sw.getRegistryKey().getValue();
         List<Room> rooms = GeneratorLoader.ROOM_MAP.get(dimension);
+
+        if (rooms == null) throw new RuntimeException("No room list for dimension: " + dimension);
+
         BlockPos chunkStart = new BlockPos(chunk.getPos().getStartX(), 40, chunk.getPos().getStartZ());
-        //Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(Identifier.of("wpr", "grid_common"));
+
         long chunkSeed = world.getSeed() ^ (long)chunk.getPos().x * 341873128712L + (long)chunk.getPos().z * 132897987541L;
         net.minecraft.util.math.random.Random random = net.minecraft.util.math.random.Random.create(chunkSeed);
-        AtomicReference<Room> winner = new AtomicReference<>();
+
+        Room winner = null;
+        List<Room> tiedRooms = new ArrayList<>();
 
         for (Room room : rooms) {
-            // get the template for the room
-            Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(room.structure());
+            boolean won = false;
 
-            template.ifPresent(t -> {
-                if (room.chance() == 0) {
-                    // base room
-                    winner.set(room);
-                } else {
-                    // rlling rooms: 1 in X chance
-                    if (random.nextInt(room.chance()) == 0) {
-                        winner.set(room);
-                    }
+            if (room.chance() == 0) {
+                won = true;
+            } else {
+                if (random.nextInt(room.chance()) == 0) {
+                    won = true;
                 }
-            });
+            }
+
+            if (won) {
+                if (winner == null || room.chance() > winner.chance()) {
+                    winner = room;
+                    tiedRooms.clear();
+                    tiedRooms.add(room);
+                } else if (room.chance() == winner.chance()) {
+                    tiedRooms.add(room);
+                }
+            }
         }
 
-        if (winner.get() != null) {
-            Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(winner.get().structure());
+        if (tiedRooms.size() > 1) {
+            winner = tiedRooms.get(random.nextInt(tiedRooms.size()));
+        }
+
+        if (winner != null) {
+            Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(winner.structure());
             template.ifPresent(t -> {
                 t.place(world, chunkStart, chunkStart, new StructurePlacementData(), random, 2);
             });

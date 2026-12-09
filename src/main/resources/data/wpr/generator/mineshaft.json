@@ -1,0 +1,11 @@
+[
+  { "structure": "wpr:mineshaft_common1", "chance": 0 },
+  { "structure": "wpr:mineshaft_common2", "chance": 2 },
+  { "structure": "wpr:mineshaft_coal", "chance": 45 },
+  { "structure": "wpr:mineshaft_copper", "chance": 75 },
+  { "structure": "wpr:mineshaft_gold", "chance": 90 },
+  { "structure": "wpr:mineshaft_iron", "chance": 150 },
+  { "structure": "wpr:mineshaft_rare_base", "chance": 250 },
+  { "structure": "wpr:mineshaft_diamond", "chance": 180 },
+  { "structure": "wpr:mineshaft_gardentp_temporary", "chance": 325 }
+]

@@ -1,0 +1,21 @@
+{
+  "infested_ambience": {
+    "sounds": [
+      {
+        "name": "wpr:infested_ambience",
+        "stream": true
+      }
+    ]
+  },
+  "infested_countdown": {
+    "sounds": [
+      {
+        "name": "wpr:infested_countdown",
+        "stream": true
+      }
+    ]
+  },
+  "undying_step": {
+    "sounds": ["wpr:undying_step"]
+  }
+}

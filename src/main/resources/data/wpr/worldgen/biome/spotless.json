@@ -5,8 +5,8 @@
   "effects": {
     "sky_color": 16777215,
     "fog_color": 16777215,
-    "water_color": 16777215,
-    "water_fog_color": 16777215,
+    "water_color": 4159204,
+    "water_fog_color": 329011,
     "grass_color": 9551193,
     "foliage_color": 7842607
   },

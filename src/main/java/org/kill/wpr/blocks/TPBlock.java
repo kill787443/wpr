@@ -13,6 +13,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
+import org.kill.wpr.worldgen.Destination;
+import org.kill.wpr.worldgen.DestinationLoader;
+
+import java.util.Optional;
 
 public class TPBlock extends Block {
     private final RegistryKey<World> targetDimension;
@@ -28,18 +32,57 @@ public class TPBlock extends Block {
             ServerWorld destWorld = player.getServer().getWorld(targetDimension);
 
             if (destWorld != null && world != destWorld) {
-                BlockPos spawn = destWorld.getSpawnPos();
-                player.teleportTo(new TeleportTarget(
-                        destWorld,
-                        Vec3d.ofBottomCenter(spawn),
-                        Vec3d.ZERO,
-                        player.getYaw(),
-                        player.getPitch(),
-                        TeleportTarget.NO_OP
-                ));
+                Optional<Destination> dest = DestinationLoader.DESTINATIONS.stream()
+                        .filter(d -> d.dimension().equals(targetDimension.getValue()))
+                        .findFirst();
+
+                int targetY = dest.isPresent() ? dest.get().y() : 64;
+
+                int startX = (int) entity.getX();
+                int startZ = (int) entity.getZ();
+                BlockPos safePos = null;
+                int maxRadius = 10;
+
+                for (int r = 0; r <= maxRadius; r++) {
+                    for (int x = -r; x <= r; x++) {
+                        for (int z = -r; z <= r; z++) {
+                            if (Math.abs(x) == r || Math.abs(z) == r) {
+                                BlockPos checkPos = new BlockPos(startX + x, targetY, startZ + z);
+                                boolean feetAir = destWorld.getBlockState(checkPos).isAir();
+                                boolean headAir = destWorld.getBlockState(checkPos.up()).isAir();
+
+                                if (feetAir && headAir) {
+                                    safePos = checkPos;
+                                    break;
+                                }
+                            }
+                        }
+                        if (safePos != null) break;
+                    }
+                    if (safePos != null) break;
+                }
+
+                if (safePos != null) {
+                    player.teleportTo(new TeleportTarget(
+                            destWorld,
+                            Vec3d.ofBottomCenter(safePos),
+                            Vec3d.ZERO,
+                            player.getYaw(),
+                            player.getPitch(),
+                            TeleportTarget.NO_OP
+                    ));
+                } else {
+                    player.teleportTo(new TeleportTarget(
+                            destWorld,
+                            Vec3d.ofBottomCenter(new BlockPos(startX, targetY, startZ)),
+                            Vec3d.ZERO,
+                            player.getYaw(),
+                            player.getPitch(),
+                            TeleportTarget.NO_OP
+                    ));
+                }
             }
         }
-        super.onEntityCollision(state, world, pos, entity);
     }
 
     public static TriggerSettings create() {
