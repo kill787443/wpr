@@ -1,0 +1,9 @@
+[
+  { "structure": "wpr:gardencommon", "chance": 0 },
+  { "structure": "wpr:garden_floweralt", "chance": 5 },
+  { "structure": "wpr:garden_floweralt2", "chance": 5 },
+  { "structure": "wpr:garden_wreckage", "chance": 60 },
+  { "structure": "wpr:garden_infestedtp", "chance": 175 },
+  { "structure": "wpr:garden_lorebook", "chance": 125 },
+  { "structure": "wpr:garden_witheredrare", "chance": 75 }
+]

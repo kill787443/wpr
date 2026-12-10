@@ -2,5 +2,6 @@
   { "dimension": "wpr:nostalgia", "y": 46},
   { "dimension": "wpr:raised", "y": 42},
   { "dimension": "wpr:mineshaft", "y": 42},
-  { "dimension": "wpr:mineshaft", "y": 42}
+  { "dimension": "wpr:infested", "y": 42},
+  { "dimension": "wpr:garden", "y": 42}
 ]
