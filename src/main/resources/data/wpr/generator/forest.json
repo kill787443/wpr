@@ -1,0 +1,7 @@
+[
+  { "structure": "wpr:forest_av", "chance": 0 },
+  { "structure": "wpr:forest_birch", "chance": 20 },
+  { "structure": "wpr:forest_cobble", "chance": 35 },
+  { "structure": "wpr:forest_lore", "chance": 100 },
+  { "structure": "wpr:forest_passed", "chance": 65 }
+]

@@ -1,0 +1,18 @@
+package org.kill.wpr.sounds;
+
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.Identifier;
+
+public class ModSounds {
+    public static final SoundEvent UNDYING_STEP = register("entity.undying.step");
+    public static final SoundEvent INFESTED_AMBIENCE = register("infested_ambience_new");
+
+    private static SoundEvent register(String id) {
+        Identifier identifier = Identifier.of("wpr", id);
+        return Registry.register(Registries.SOUND_EVENT, identifier, SoundEvent.of(identifier));
+    }
+
+    public static void init() {}
+}

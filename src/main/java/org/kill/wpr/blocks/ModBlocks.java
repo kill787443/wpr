@@ -16,6 +16,7 @@ public class ModBlocks {
     public static final Block RAISEDTP;
     public static final Block INFESTEDTP;
     public static final Block GARDENTP;
+    public static final Block FORESTTP;
 
     public static void init() {}
 
@@ -42,6 +43,9 @@ public class ModBlocks {
 
         GARDENTP = register("gardentp", TPBlock.create().onEnter(ModDimensions.GARDEN).build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "gardentp"), new BlockItem(GARDENTP, new Item.Settings()));
+
+        FORESTTP = register("foresttp", TPBlock.create().onEnter(ModDimensions.FOREST).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "foresttp"), new BlockItem(FORESTTP, new Item.Settings()));
     }
 
 }

@@ -4,7 +4,7 @@
     "type": "wpr:never",
     "biome_source": {
       "type": "minecraft:fixed",
-      "biome": "wpr:stupid"
+      "biome": "wpr:infested"
     }
   }
 }

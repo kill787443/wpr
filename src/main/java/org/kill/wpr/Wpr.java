@@ -15,6 +15,8 @@ import net.minecraft.util.Identifier;
 import org.kill.wpr.blocks.ModBlocks;
 import org.kill.wpr.entities.ModEntities;
 import org.kill.wpr.entities.UndyingSpawner;
+import org.kill.wpr.sounds.ModSounds;
+import org.kill.wpr.util.SleepTeleporter;
 import org.kill.wpr.worldgen.DestinationLoader;
 import org.kill.wpr.worldgen.GeneratorLoader;
 import org.kill.wpr.worldgen.ModDimensions;
@@ -38,7 +40,7 @@ public class Wpr implements ModInitializer {
         if (player.getWorld().getRegistryKey() == ModDimensions.INFESTED) {
             speedAttr.overwritePersistentModifier(new EntityAttributeModifier(
                     SPEED_ID,
-                    0.8,
+                    0.3,
                     EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE
             ));
         } else {
@@ -53,6 +55,8 @@ public class Wpr implements ModInitializer {
         Registry.register(Registries.CHUNK_GENERATOR, Identifier.of("wpr", "never"), WorldGenerator.CODEC);
         ModBlocks.init();
         ModEntities.init();
+        SleepTeleporter.register();
+        ModSounds.init();
 
         ServerTickEvents.END_WORLD_TICK.register(new UndyingSpawner());
 
@@ -69,17 +73,28 @@ public class Wpr implements ModInitializer {
         ServerTickEvents.END_WORLD_TICK.register(world -> {
             if (world.getRegistryKey().getValue().equals(Identifier.of("wpr", "infested"))) {
                 for (PlayerEntity player : world.getPlayers()) {
-                    BlockPos currentPos = player.getBlockPos().up();
                     BlockPos oldPos = playerLightBlocks.get(player.getUuid());
 
-                    if (!currentPos.equals(oldPos)) {
-                        if (oldPos != null && world.getBlockState(oldPos).isOf(Blocks.LIGHT)) {
-                            world.setBlockState(oldPos, Blocks.AIR.getDefaultState(), net.minecraft.block.Block.NOTIFY_ALL);
-                        }
+                    if (oldPos != null && world.getBlockState(oldPos).isOf(Blocks.LIGHT)) {
+                        world.setBlockState(oldPos, Blocks.AIR.getDefaultState(), net.minecraft.block.Block.NOTIFY_ALL);
+                    }
 
-                        world.setBlockState(currentPos, Blocks.LIGHT.getDefaultState().with(LightBlock.LEVEL_15, 15), net.minecraft.block.Block.NOTIFY_ALL);
+                    BlockPos headPos = player.getBlockPos().up(2);
+                    BlockPos chestPos = player.getBlockPos().up();
 
-                        playerLightBlocks.put(player.getUuid(), currentPos);
+                    BlockPos targetPos = null;
+
+                    if (world.getBlockState(headPos).isAir()) {
+                        targetPos = headPos;
+                    } else if (world.getBlockState(chestPos).isAir()) {
+                        targetPos = chestPos;
+                    }
+
+                    if (targetPos != null) {
+                        world.setBlockState(targetPos, Blocks.LIGHT.getDefaultState().with(LightBlock.LEVEL_15, 15), net.minecraft.block.Block.NOTIFY_ALL);
+                        playerLightBlocks.put(player.getUuid(), targetPos);
+                    } else {
+                        playerLightBlocks.remove(player.getUuid());
                     }
                 }
             }

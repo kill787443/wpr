@@ -15,7 +15,15 @@
       }
     ]
   },
-  "undying_step": {
-    "sounds": ["wpr:undying_step"]
+  "entity.undying.step": {
+    "sounds": ["wpr:revamp_undying_step"]
+  },
+  "infested_ambience_new": {
+    "sounds": [
+      {
+        "name": "wpr:infested",
+        "stream": true
+      }
+    ]
   }
 }

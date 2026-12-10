@@ -13,6 +13,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
+import org.kill.wpr.util.SpawnUtil;
 import org.kill.wpr.worldgen.Destination;
 import org.kill.wpr.worldgen.DestinationLoader;
 
@@ -37,50 +38,21 @@ public class TPBlock extends Block {
                         .findFirst();
 
                 int targetY = dest.isPresent() ? dest.get().y() : 64;
-
                 int startX = (int) entity.getX();
                 int startZ = (int) entity.getZ();
-                BlockPos safePos = null;
-                int maxRadius = 10;
 
-                for (int r = 0; r <= maxRadius; r++) {
-                    for (int x = -r; x <= r; x++) {
-                        for (int z = -r; z <= r; z++) {
-                            if (Math.abs(x) == r || Math.abs(z) == r) {
-                                BlockPos checkPos = new BlockPos(startX + x, targetY, startZ + z);
-                                boolean feetAir = destWorld.getBlockState(checkPos).isAir();
-                                boolean headAir = destWorld.getBlockState(checkPos.up()).isAir();
+                BlockPos safePos = SpawnUtil.findSafeSpot(destWorld, startX, targetY, startZ, 10);
 
-                                if (feetAir && headAir) {
-                                    safePos = checkPos;
-                                    break;
-                                }
-                            }
-                        }
-                        if (safePos != null) break;
-                    }
-                    if (safePos != null) break;
-                }
+                BlockPos finalPos = safePos != null ? safePos : new BlockPos(startX, targetY, startZ);
 
-                if (safePos != null) {
-                    player.teleportTo(new TeleportTarget(
-                            destWorld,
-                            Vec3d.ofBottomCenter(safePos),
-                            Vec3d.ZERO,
-                            player.getYaw(),
-                            player.getPitch(),
-                            TeleportTarget.NO_OP
-                    ));
-                } else {
-                    player.teleportTo(new TeleportTarget(
-                            destWorld,
-                            Vec3d.ofBottomCenter(new BlockPos(startX, targetY, startZ)),
-                            Vec3d.ZERO,
-                            player.getYaw(),
-                            player.getPitch(),
-                            TeleportTarget.NO_OP
-                    ));
-                }
+                player.teleportTo(new TeleportTarget(
+                        destWorld,
+                        Vec3d.ofBottomCenter(finalPos),
+                        Vec3d.ZERO,
+                        player.getYaw(),
+                        player.getPitch(),
+                        TeleportTarget.NO_OP
+                ));
             }
         }
     }

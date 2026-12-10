@@ -30,4 +30,9 @@ public class ModDimensions {
             RegistryKeys.WORLD,
             Identifier.of("wpr", "garden")
     );
+
+    public static final RegistryKey<World> FOREST = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "forest")
+    );
 }
