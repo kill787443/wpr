@@ -25,4 +25,9 @@ public class ModDimensions {
             RegistryKeys.WORLD,
             Identifier.of("wpr", "infested")
     );
+
+    public static final RegistryKey<World> GARDEN = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "garden")
+    );
 }
