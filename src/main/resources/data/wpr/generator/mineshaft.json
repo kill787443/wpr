@@ -7,5 +7,5 @@
   { "structure": "wpr:mineshaft_iron", "chance": 150 },
   { "structure": "wpr:mineshaft_rare_base", "chance": 250 },
   { "structure": "wpr:mineshaft_diamond", "chance": 180 },
-  { "structure": "wpr:mineshaft_gardentp_temporary", "chance": 325 }
+  { "structure": "wpr:mineshaft_gardentp", "chance": 325 }
 ]

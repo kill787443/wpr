@@ -3,13 +3,13 @@
   { "structure": "wpr:nostalgia_common2", "chance": 10 },
   { "structure": "wpr:nostalgia_common3", "chance": 10 },
   { "structure": "wpr:nostalgia_infestedtp", "chance": 350 },
-  { "structure": "wpr:nostalgia_rare1", "chance": 30 },
-  { "structure": "wpr:nostalgia_rare2", "chance": 35 },
-  { "structure": "wpr:nostalgia_rare3", "chance": 40 },
-  { "structure": "wpr:nostalgia_rare4", "chance": 35 },
-  { "structure": "wpr:nostalgia_rare5", "chance": 30 },
-  { "structure": "wpr:nostalgia_rarer1", "chance": 60 },
-  { "structure": "wpr:nostalgia_rarer2", "chance": 69 },
-  { "structure": "wpr:nostalgia_rarer3", "chance": 65 },
-  { "structure": "wpr:nostalgia_rarer4", "chance": 60 }
+  { "structure": "wpr:nostalgia_rare1", "chance": 50 },
+  { "structure": "wpr:nostalgia_rare2", "chance": 60 },
+  { "structure": "wpr:nostalgia_rare3", "chance": 55 },
+  { "structure": "wpr:nostalgia_rare4", "chance": 50 },
+  { "structure": "wpr:nostalgia_rare5", "chance": 60 },
+  { "structure": "wpr:nostalgia_rarer1", "chance": 90 },
+  { "structure": "wpr:nostalgia_rarer2", "chance": 90 },
+  { "structure": "wpr:nostalgia_rarer3", "chance": 85 },
+  { "structure": "wpr:nostalgia_rarer4", "chance": 95 }
 ]
