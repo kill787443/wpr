@@ -1,0 +1,6 @@
+[
+  { "structure": "wpr:shattered_common", "chance": 0 },
+  { "structure": "wpr:shattered_plant", "chance": 40 },
+  { "structure": "wpr:shattered_void", "chance": 70 },
+  { "structure": "wpr:shattered_beautiful_tp", "chance": 200 }
+]

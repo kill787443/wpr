@@ -8,6 +8,8 @@ import net.minecraft.util.Identifier;
 public class ModSounds {
     public static final SoundEvent UNDYING_STEP = register("entity.undying.step");
     public static final SoundEvent INFESTED_AMBIENCE = register("infested_ambience_new");
+    public static final SoundEvent CLOCK = register("clock");
+    public static final SoundEvent PRETTY = register("pretty");
 
     private static SoundEvent register(String id) {
         Identifier identifier = Identifier.of("wpr", id);

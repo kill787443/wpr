@@ -52,7 +52,6 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     modImplementation "org.ladysnake:satin:2.0.0"
-    include "org.ladysnake:satin:2.0.0"
 
     modImplementation "software.bernie.geckolib:geckolib-fabric-1.21.1:4.9.6"
 }

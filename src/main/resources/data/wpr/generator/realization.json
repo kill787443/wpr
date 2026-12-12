@@ -1,0 +1,15 @@
+[
+  { "structure": "wpr:realization_common1", "chance": 0 },
+  { "structure": "wpr:realization_common2", "chance": 10 },
+  { "structure": "wpr:realization_common3", "chance": 10 },
+  { "structure": "wpr:realization_common4", "chance": 10 },
+  { "structure": "wpr:realization_common5", "chance": 20 },
+  { "structure": "wpr:realization_common6", "chance": 15 },
+  { "structure": "wpr:realization_common7", "chance": 20 },
+  { "structure": "wpr:realization_rare1", "chance": 50 },
+  { "structure": "wpr:realization_rare2", "chance": 65 },
+  { "structure": "wpr:realization_rare3", "chance": 85 },
+  { "structure": "wpr:realization_rare4", "chance": 70 },
+  { "structure": "wpr:realization_rare5", "chance": 55 },
+  { "structure": "wpr:realization_timetp", "chance": 165 }
+]

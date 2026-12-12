@@ -25,5 +25,21 @@
         "stream": true
       }
     ]
+  },
+  "clock": {
+    "sounds": [
+      {
+        "name": "wpr:clock",
+        "stream": true
+      }
+    ]
+  },
+  "pretty": {
+    "sounds": [
+      {
+        "name": "wpr:pretty",
+        "stream": true
+      }
+    ]
   }
 }

@@ -1,0 +1,8 @@
+[
+  { "structure": "wpr:beautiful_common", "chance": 0 },
+  { "structure": "wpr:beautiful_common_tree", "chance": 20 },
+  { "structure": "wpr:beautiful_common_tree2", "chance": 25 },
+  { "structure": "wpr:beautiful_common_tree3", "chance": 30 },
+  { "structure": "wpr:beautiful_commonalt", "chance": 5 },
+  { "structure": "wpr:beautiful_rare_youllbeokay_ending", "chance": 300 }
+]

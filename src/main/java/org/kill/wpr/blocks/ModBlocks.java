@@ -17,6 +17,11 @@ public class ModBlocks {
     public static final Block INFESTEDTP;
     public static final Block GARDENTP;
     public static final Block FORESTTP;
+    public static final Block TIMETP;
+    public static final Block THREADTP;
+    public static final Block REALIZATIONTP;
+    public static final Block SHATTEREDTP;
+    public static final Block BEAUTIFULTP;
 
     public static void init() {}
 
@@ -46,6 +51,21 @@ public class ModBlocks {
 
         FORESTTP = register("foresttp", TPBlock.create().onEnter(ModDimensions.FOREST).build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "foresttp"), new BlockItem(FORESTTP, new Item.Settings()));
+
+        THREADTP = register("threadtp", TPBlock.create().onEnter(ModDimensions.THREAD).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "threadtp"), new BlockItem(THREADTP, new Item.Settings()));
+
+        TIMETP = register("timetp", TPBlock.create().onEnter(ModDimensions.TIME).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "timetp"), new BlockItem(TIMETP, new Item.Settings()));
+
+        REALIZATIONTP = register("realizationtp", TPBlock.create().onEnter(ModDimensions.REALIZATION).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "realizationtp"), new BlockItem(REALIZATIONTP, new Item.Settings()));
+
+        SHATTEREDTP = register("shatteredtp", TPBlock.create().onEnter(ModDimensions.SHATTERED).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "shatteredtp"), new BlockItem(SHATTEREDTP, new Item.Settings()));
+
+        BEAUTIFULTP = register("beautifultp", TPBlock.create().onEnter(ModDimensions.BEAUTIFUL).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "beautifultp"), new BlockItem(BEAUTIFULTP, new Item.Settings()));
     }
 
 }

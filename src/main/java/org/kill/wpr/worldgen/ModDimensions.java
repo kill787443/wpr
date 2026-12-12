@@ -35,4 +35,29 @@ public class ModDimensions {
             RegistryKeys.WORLD,
             Identifier.of("wpr", "forest")
     );
+
+    public static final RegistryKey<World> TIME = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "time")
+    );
+
+    public static final RegistryKey<World> THREAD = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "thread")
+    );
+
+    public static final RegistryKey<World> REALIZATION = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "realization")
+    );
+
+    public static final RegistryKey<World> BEAUTIFUL = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "beautiful")
+    );
+
+    public static final RegistryKey<World> SHATTERED = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "shattered")
+    );
 }

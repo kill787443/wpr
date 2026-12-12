@@ -30,6 +30,7 @@
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
-    "geckolib": ">=4.9.6"
+    "geckolib": ">=4.9.6",
+    "satin": "2.0.0"
   }
 }

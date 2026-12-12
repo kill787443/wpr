@@ -1,0 +1,7 @@
+[
+  { "structure": "wpr:time_common", "chance": 0 },
+  { "structure": "wpr:time_common_tree", "chance": 30 },
+  { "structure": "wpr:time_rare_basewreck", "chance": 90 },
+  { "structure": "wpr:time_rare_bigtree", "chance": 60 },
+  { "structure": "wpr:time_rare_bookoflore", "chance": 115 }
+]

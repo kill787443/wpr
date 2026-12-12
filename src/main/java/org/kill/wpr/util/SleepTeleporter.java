@@ -13,13 +13,11 @@ import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
 import org.kill.wpr.worldgen.Destination;
 import org.kill.wpr.worldgen.DestinationLoader;
+import org.kill.wpr.worldgen.ModDimensions;
 
 import java.util.Optional;
 
-public class SleepTeleporter {
-    private static final Identifier TARGET_DIM = Identifier.of("wpr", "infested");
-    private static final RegistryKey<World> TARGET_KEY = RegistryKey.of(RegistryKeys.WORLD, TARGET_DIM);
-
+public class SleepTeleporter { ;
     public static void register() {
         EntitySleepEvents.START_SLEEPING.register(SleepTeleporter::onSleep);
     }
@@ -27,14 +25,14 @@ public class SleepTeleporter {
     private static void onSleep(LivingEntity entity, BlockPos sleepingPos) {
         if (!(entity instanceof ServerPlayerEntity player)) return;
         if (player.getWorld().isClient) return;
-        if (player.getWorld().getRegistryKey().getValue().equals(TARGET_DIM)) return;
+        if (player.getWorld().getRegistryKey().getValue().equals(ModDimensions.NOSTALGIA.getValue())) return;
         if (player.getWorld().getRandom().nextInt(10) != 0) return;
 
-        ServerWorld destWorld = player.getServer().getWorld(TARGET_KEY);
+        ServerWorld destWorld = player.getServer().getWorld(ModDimensions.NOSTALGIA);
         if (destWorld == null) return;
 
         Optional<Destination> dest = DestinationLoader.DESTINATIONS.stream()
-                .filter(d -> d.dimension().equals(TARGET_DIM))
+                .filter(d -> d.dimension().equals(ModDimensions.NOSTALGIA.getValue()))
                 .findFirst();
         int targetY = dest.isPresent() ? dest.get().y() : 64;
 
