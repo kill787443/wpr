@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model": "wpr:block/foresttp" }
+    "": { "model": "wpr:block/pure" }
   }
 }

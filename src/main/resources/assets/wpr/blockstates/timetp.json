@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model": "wpr:block/timetp" }
+    "": { "model": "wpr:block/pure" }
   }
 }

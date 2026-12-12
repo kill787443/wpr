@@ -22,6 +22,7 @@ public class ModBlocks {
     public static final Block REALIZATIONTP;
     public static final Block SHATTEREDTP;
     public static final Block BEAUTIFULTP;
+    public static final Block FAKEPORTALSOLID;
 
     public static void init() {}
 
@@ -66,6 +67,14 @@ public class ModBlocks {
 
         BEAUTIFULTP = register("beautifultp", TPBlock.create().onEnter(ModDimensions.BEAUTIFUL).build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "beautifultp"), new BlockItem(BEAUTIFULTP, new Item.Settings()));
+
+        FAKEPORTALSOLID = register("fakeportalsolid", new Block(AbstractBlock.Settings.create()
+                .mapColor(MapColor.WHITE)
+                .strength(-1.0F, 3600000.0F)
+                .dropsNothing()
+                .allowsSpawning(Blocks::never)
+                .luminance(state -> 15)));
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "fakeportalsolid"), new BlockItem(FAKEPORTALSOLID, new Item.Settings()));
     }
 
 }

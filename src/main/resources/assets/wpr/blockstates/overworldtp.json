@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model": "wpr:block/overworldtp" }
+    "": { "model": "wpr:block/pure" }
   }
 }

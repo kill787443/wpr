@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model": "wpr:block/realizationtp" }
+    "": { "model": "wpr:block/pure" }
   }
 }

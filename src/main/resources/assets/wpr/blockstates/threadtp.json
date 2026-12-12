@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model": "wpr:block/threadtp" }
+    "": { "model": "wpr:block/pure" }
   }
 }

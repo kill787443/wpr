@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model": "wpr:block/infestedtp" }
+    "": { "model": "wpr:block/pure" }
   }
 }
