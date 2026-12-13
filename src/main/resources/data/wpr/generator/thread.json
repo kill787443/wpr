@@ -2,5 +2,6 @@
   { "structure": "wpr:thread_common", "chance": 0 },
   { "structure": "wpr:thread_destroyed", "chance": 10 },
   { "structure": "wpr:thread_water", "chance": 15 },
-  { "structure": "wpr:thread_exit", "chance": 120 }
+  { "structure": "wpr:thread_exit", "chance": 150 },
+  { "structure": "wpr:thread_raised", "chance": 145 }
 ]

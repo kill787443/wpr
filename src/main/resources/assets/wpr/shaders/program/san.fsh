@@ -6,8 +6,8 @@ uniform float Time;
 in vec2 texCoord;
 out vec4 fragColor;
 
-const float SATURATION = 1.5;
-const float NOISE_STRENGTH = 0.04;
+const float SATURATION = 7.5;
+const float NOISE_STRENGTH = 0.3;
 
 float random(vec2 coords) {
     return fract(sin(dot(coords.xy, vec2(12.9898, 78.233))) * 43758.5453);
