@@ -1,3 +1,4 @@
 [
-  { "structure": "wpr:infestedopen", "chance": 0 }
+  { "structure": "wpr:infestedopen", "chance": 0 },
+  { "structure": "wpr:infestedthread", "chance": 100 }
 ]

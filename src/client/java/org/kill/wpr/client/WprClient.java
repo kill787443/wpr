@@ -20,6 +20,9 @@ public class WprClient implements ClientModInitializer {
     private static final ManagedShaderEffect BW =
             ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/sbw.json"));
 
+    private static final ManagedShaderEffect SAN =
+            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/san.json"));
+
     @Override
     public void onInitializeClient() {
         ShaderEffectRenderCallback.EVENT.register(tickDelta -> {
@@ -28,6 +31,9 @@ public class WprClient implements ClientModInitializer {
             }
             if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "infested"))) {
                 BW.render(tickDelta);
+            }
+            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "forest"))) {
+                SAN.render(tickDelta);
             }
         });
 
