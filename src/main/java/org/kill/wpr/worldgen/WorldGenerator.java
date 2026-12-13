@@ -70,14 +70,7 @@ public class WorldGenerator extends ChunkGenerator {
 
     @Override
     public CompletableFuture<Chunk> populateNoise(Blender blender, NoiseConfig noiseConfig, StructureAccessor structureAccessor, Chunk chunk) {
-        System.out.println("!!! I AM GENERATING A CHUNK !!!");
-
-        for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                chunk.setBlockState(new BlockPos(x, 39, z), Blocks.BEDROCK.getDefaultState(), false);
-            }
-        }
-
+        // System.out.println("!!! I AM GENERATING A CHUNK !!!");
         return CompletableFuture.completedFuture(chunk);
     }
 

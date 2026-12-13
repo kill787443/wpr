@@ -1,4 +1,5 @@
 [
   { "structure": "wpr:infestedopen", "chance": 0 },
-  { "structure": "wpr:infestedthread", "chance": 200 }
+  { "structure": "wpr:infestedthread", "chance": 300 },
+  { "structure": "wpr:infested_realization", "chance": 600 }
 ]

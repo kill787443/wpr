@@ -60,4 +60,9 @@ public class ModDimensions {
             RegistryKeys.WORLD,
             Identifier.of("wpr", "shattered")
     );
+
+    public static final RegistryKey<World> JUMP = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "jump")
+    );
 }

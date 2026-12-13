@@ -4,7 +4,8 @@
   "package": "org.kill.wpr.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "fuckthiswarning.LifecycleMixin"
+    "fuckthiswarning.LifecycleMixin",
+    "input.FreezeInputs"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,16 +1,13 @@
-package org.kill.wpr.util;
+package org.kill.wpr.worldevents;
 
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.TeleportTarget;
-import net.minecraft.world.World;
+import org.kill.wpr.util.SpawnUtil;
 import org.kill.wpr.worldgen.Destination;
 import org.kill.wpr.worldgen.DestinationLoader;
 import org.kill.wpr.worldgen.ModDimensions;

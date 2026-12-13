@@ -24,6 +24,8 @@ public class ModBlocks {
     public static final Block BEAUTIFULTP;
     public static final Block FAKEPORTALSOLID;
     public static final Block FAKEPORTAL;
+    public static final Block JUMPMARKER;
+    public static final Block PREJUMPMARKER;
 
     public static void init() {}
 
@@ -85,6 +87,12 @@ public class ModBlocks {
                 .allowsSpawning(Blocks::never)
                 .luminance(state -> 15)));
         Registry.register(Registries.ITEM, Identifier.of("wpr", "fakeportal"), new BlockItem(FAKEPORTAL, new Item.Settings()));
+
+        JUMPMARKER = register("jumpmarker", MarkerBlock.create().build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "jumpmarker"), new BlockItem(JUMPMARKER, new Item.Settings()));
+
+        PREJUMPMARKER = register("prejumpmarker", MarkerBlock.create().build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "prejumpmarker"), new BlockItem(PREJUMPMARKER, new Item.Settings()));
     }
 
 }
