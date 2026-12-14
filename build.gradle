@@ -55,6 +55,8 @@ dependencies {
 
     modImplementation "software.bernie.geckolib:geckolib-fabric-1.21.1:4.9.6"
     include "software.bernie.geckolib:geckolib-fabric-1.21.1:4.9.6"
+
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
 processResources {
