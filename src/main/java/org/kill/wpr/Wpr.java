@@ -2,6 +2,9 @@ package org.kill.wpr;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
@@ -15,6 +18,7 @@ import net.minecraft.util.Identifier;
 import org.kill.wpr.blocks.ModBlocks;
 import org.kill.wpr.entities.ModEntities;
 import org.kill.wpr.entities.UndyingSpawner;
+import org.kill.wpr.locks.JumpInteractionLock;
 import org.kill.wpr.sounds.ModSounds;
 import org.kill.wpr.worldevents.JumpEvent;
 import org.kill.wpr.worldevents.SleepTeleporter;
@@ -54,6 +58,11 @@ public class Wpr implements ModInitializer {
         ServerTickEvents.END_WORLD_TICK.register(new UndyingSpawner());
         ServerTickEvents.END_WORLD_TICK.register(new UpdateInfestedLight());
         ServerTickEvents.END_WORLD_TICK.register(new JumpEvent());
+
+        JumpInteractionLock lock = new JumpInteractionLock();
+        AttackBlockCallback.EVENT.register(lock);
+        UseBlockCallback.EVENT.register(lock);
+        UseItemCallback.EVENT.register(lock);
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             updateSpeed(handler.player);

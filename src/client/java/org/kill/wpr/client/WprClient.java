@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
+import org.kill.wpr.client.entities.renderer.OpticJumpEntityRenderer;
 import org.kill.wpr.client.entities.renderer.UndyingEntityRenderer;
 import org.kill.wpr.entities.ModEntities;
 import org.ladysnake.satin.api.event.ShaderEffectRenderCallback;
@@ -23,6 +24,9 @@ public class WprClient implements ClientModInitializer {
     private static final ManagedShaderEffect SAN =
             ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/san.json"));
 
+    private static final ManagedShaderEffect JPEG =
+            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/jpeg.json"));
+
     @Override
     public void onInitializeClient() {
         ShaderEffectRenderCallback.EVENT.register(tickDelta -> {
@@ -35,8 +39,13 @@ public class WprClient implements ClientModInitializer {
             if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "forest"))) {
                 SAN.render(tickDelta);
             }
+            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "jump"))) {
+                JPEG.render(tickDelta);
+            }
         });
 
         EntityRendererRegistry.register(ModEntities.UNDYING, UndyingEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.OPTICJUMP, OpticJumpEntityRenderer::new);
+
     }
 }

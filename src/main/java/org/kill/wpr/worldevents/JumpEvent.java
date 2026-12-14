@@ -1,20 +1,17 @@
 package org.kill.wpr.worldevents;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.network.packet.Packet;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
-import net.minecraft.text.Texts;
+import org.kill.wpr.entities.ModEntities;
+import org.kill.wpr.entities.OpticJumpEntity;
 import org.kill.wpr.util.ZoneChecker;
 import org.kill.wpr.worldgen.ModDimensions;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-
-// TODO: add entity that kicks u off the column when ticks = 100 !!!!!!!!!!
 
 public class JumpEvent implements ServerTickEvents.EndWorldTick {
 
@@ -41,8 +38,14 @@ public class JumpEvent implements ServerTickEvents.EndWorldTick {
                 playerHasntSeenMessage.put(uuid, false);
             }
 
-            if (ticks == 100) {
-                player.sendMessage(Text.literal("hit now!"), false);
+            if (ticks == 50) {
+                OpticJumpEntity entity = ModEntities.OPTICJUMP.create(world);
+                if (entity == null) continue;
+
+                entity.refreshPositionAndAngles(Math.floor(player.getX())+0.5, player.getY()-15, Math.floor(player.getZ())+6.5, 0, 0);
+                entity.setPersistent();
+                entity.startCutscene(player, player.getY());
+                world.spawnEntity(entity);
                 playerHasntSeenMessage.put(uuid, true);
             }
         }

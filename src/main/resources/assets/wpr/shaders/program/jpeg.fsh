@@ -7,12 +7,33 @@ uniform float Time;
 in vec2 texCoord;
 out vec4 fragColor;
 
-// ---- knobs: lower = more compressed / more cursed ----
-const float BLOCK = 16.0;        // luma block size in pixels (jpeg is 8, go bigger for cursed)
-const float CHROMA_BLOCK = 32.0; // color resolution is worse than brightness, like real jpeg
-const float LUMA_LEVELS = 6.0;   // brightness quantization steps
-const float CHROMA_LEVELS = 4.0; // color quantization steps
-const float EDGE_DARKEN = 0.12;  // block boundary artifact strength
+// jpeg dct math thing
+
+const float BLOCK_PIXELS = 20.0;  // effective jpeg block size on screen (real jpeg: 8)
+const float QUANT_SCALE = 5.0;    // quant multiplier
+const float CHROMA_LEVELS = 20.0;  // color quant
+
+// standard JPEG luminance quant table
+const float QTABLE[64] = float[64](
+    16.0, 11.0, 10.0, 16.0, 24.0, 40.0, 51.0, 61.0,
+    12.0, 12.0, 14.0, 19.0, 26.0, 58.0, 60.0, 55.0,
+    14.0, 13.0, 16.0, 24.0, 40.0, 57.0, 69.0, 56.0,
+    14.0, 17.0, 22.0, 29.0, 51.0, 87.0, 80.0, 62.0,
+    18.0, 22.0, 37.0, 56.0, 68.0, 109.0, 103.0, 77.0,
+    24.0, 35.0, 55.0, 64.0, 81.0, 104.0, 113.0, 92.0,
+    49.0, 64.0, 78.0, 87.0, 103.0, 121.0, 120.0, 101.0,
+    72.0, 92.0, 95.0, 98.0, 112.0, 100.0, 103.0, 99.0
+);
+
+const float PI = 3.14159265359;
+
+float dctBasis(int i, int u) {
+    return cos((2.0 * float(i) + 1.0) * float(u) * PI / 16.0);
+}
+
+float alpha(int u) {
+    return u == 0 ? 0.70710678 : 1.0;
+}
 
 vec3 rgb2ycbcr(vec3 c) {
     return vec3(
@@ -23,47 +44,55 @@ vec3 rgb2ycbcr(vec3 c) {
 }
 
 vec3 ycbcr2rgb(vec3 c) {
-    float y = c.x;
     float cb = c.y - 0.5;
     float cr = c.z - 0.5;
     return vec3(
-        y + 1.402 * cr,
-        y - 0.344136 * cb - 0.714136 * cr,
-        y + 1.772 * cb
+        c.x + 1.402 * cr,
+        c.x - 0.344136 * cb - 0.714136 * cr,
+        c.x + 1.772 * cb
     );
-}
-
-float quantize(float v, float levels) {
-    return floor(v * levels + 0.5) / levels;
 }
 
 void main() {
     vec2 pixel = texCoord * OutSize;
+    float step = BLOCK_PIXELS / 8.0;
+    vec2 blockOrigin = floor(pixel / BLOCK_PIXELS) * BLOCK_PIXELS;
+    ivec2 local = ivec2(floor((pixel - blockOrigin) / step));
+    local = clamp(local, ivec2(0), ivec2(7));
 
-    // snap to block grid, sample block center (cheap block average)
-    vec2 blockPos = floor(pixel / BLOCK);
-    vec2 blockCenter = (blockPos + 0.5) * BLOCK / OutSize;
-    vec3 blockColor = texture(DiffuseSampler, blockCenter).rgb;
+    float samples[64];
+    for (int y = 0; y < 8; y++) {
+        for (int x = 0; x < 8; x++) {
+            vec2 samplePos = blockOrigin + (vec2(float(x), float(y)) + 0.5) * step;
+            vec3 c = texture(DiffuseSampler, samplePos / OutSize).rgb;
+            samples[y * 8 + x] = dot(c, vec3(0.299, 0.587, 0.114)) * 255.0 - 128.0;
+        }
+    }
 
-    // chroma comes from an even bigger block -> color bleeding
-    vec2 chromaCenter = (floor(pixel / CHROMA_BLOCK) + 0.5) * CHROMA_BLOCK / OutSize;
-    vec3 chromaColor = texture(DiffuseSampler, chromaCenter).rgb;
+    float luma = 0.0;
+    for (int v = 0; v < 8; v++) {
+        for (int u = 0; u < 8; u++) {
+            float coeff = 0.0;
+            for (int y = 0; y < 8; y++) {
+                for (int x = 0; x < 8; x++) {
+                    coeff += samples[y * 8 + x] * dctBasis(x, u) * dctBasis(y, v);
+                }
+            }
+            coeff *= alpha(u) * alpha(v) * 0.25;
 
-    vec3 ycbcr = rgb2ycbcr(blockColor);
-    vec3 chroma = rgb2ycbcr(chromaColor);
-    ycbcr.yz = chroma.yz;
+            float q = QTABLE[v * 8 + u] * QUANT_SCALE;
+            coeff = floor(coeff / q + 0.5) * q;
 
-    // crush it
-    ycbcr.x = quantize(ycbcr.x, LUMA_LEVELS);
-    ycbcr.y = quantize(ycbcr.y, CHROMA_LEVELS);
-    ycbcr.z = quantize(ycbcr.z, CHROMA_LEVELS);
+            luma += alpha(u) * alpha(v) * 0.25 * coeff * dctBasis(local.x, u) * dctBasis(local.y, v);
+        }
+    }
+    luma = (luma + 128.0) / 255.0;
 
-    vec3 color = ycbcr2rgb(ycbcr);
+    vec2 blockCenter = (blockOrigin + BLOCK_PIXELS * 0.5) / OutSize;
+    vec3 chroma = rgb2ycbcr(texture(DiffuseSampler, blockCenter).rgb);
+    chroma.y = floor((chroma.y - 0.5) * CHROMA_LEVELS + 0.5) / CHROMA_LEVELS + 0.5;
+    chroma.z = floor((chroma.z - 0.5) * CHROMA_LEVELS + 0.5) / CHROMA_LEVELS + 0.5;
 
-    // darken block borders so the grid shows
-    vec2 inBlock = fract(pixel / BLOCK);
-    float edge = min(min(inBlock.x, 1.0 - inBlock.x), min(inBlock.y, 1.0 - inBlock.y)) * BLOCK;
-    color *= 1.0 - EDGE_DARKEN * (1.0 - smoothstep(0.0, 1.5, edge));
-
+    vec3 color = ycbcr2rgb(vec3(luma, chroma.yz));
     fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }

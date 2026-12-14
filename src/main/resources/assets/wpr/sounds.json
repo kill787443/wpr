@@ -41,5 +41,13 @@
         "stream": true
       }
     ]
+  },
+  "jump": {
+    "sounds": [
+      {
+        "name": "wpr:jump",
+        "stream": true
+      }
+    ]
   }
 }
