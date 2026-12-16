@@ -5,7 +5,10 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 
+import java.util.Set;
+
 public class ModDimensions {
+
     public static final RegistryKey<World> MINESHAFT = RegistryKey.of(
             RegistryKeys.WORLD,
             Identifier.of("wpr", "mineshaft")
@@ -65,4 +68,13 @@ public class ModDimensions {
             RegistryKeys.WORLD,
             Identifier.of("wpr", "jump")
     );
+
+    public static final Set<RegistryKey<World>> HALLUCINATIONS = Set.of(JUMP);
+
+    public static boolean isHallucination(Identifier id) {
+        for (RegistryKey<World> key : HALLUCINATIONS) {
+            if (key.getValue().equals(id)) return true;
+        }
+        return false;
+    }
 }

@@ -1,6 +1,7 @@
 package org.kill.wpr.worldevents;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
@@ -39,10 +40,12 @@ public class JumpEvent implements ServerTickEvents.EndWorldTick {
             }
 
             if (ticks == 50) {
+                player.tryEatFood(world, ItemStack.EMPTY);
+
                 OpticJumpEntity entity = ModEntities.OPTICJUMP.create(world);
                 if (entity == null) continue;
 
-                entity.refreshPositionAndAngles(Math.floor(player.getX())+0.5, player.getY()-15, Math.floor(player.getZ())+6.5, 0, 0);
+                entity.refreshPositionAndAngles(Math.floor(player.getX())+0.5, player.getY()-5, Math.floor(player.getZ())+6.5, 0, 0);
                 entity.setPersistent();
                 entity.startCutscene(player, player.getY());
                 world.spawnEntity(entity);

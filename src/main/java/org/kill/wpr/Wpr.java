@@ -20,10 +20,13 @@ import org.kill.wpr.entities.ModEntities;
 import org.kill.wpr.entities.UndyingSpawner;
 import org.kill.wpr.locks.JumpInteractionLock;
 import org.kill.wpr.sounds.ModSounds;
+import org.kill.wpr.worldevents.FallTp;
 import org.kill.wpr.worldevents.JumpEvent;
 import org.kill.wpr.worldevents.SleepTeleporter;
 import org.kill.wpr.worldgen.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+
+import static net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE;
 
 public class Wpr implements ModInitializer {
     private static final Identifier SPEED_ID = Identifier.of("wpr", "speed");
@@ -71,5 +74,7 @@ public class Wpr implements ModInitializer {
         ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> {
             updateSpeed(player);
         });
+
+        ALLOW_DAMAGE.register(new FallTp());
     }
 }
