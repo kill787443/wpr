@@ -9,5 +9,6 @@
   { "dimension": "wpr:thread", "y": 45},
   { "dimension": "wpr:realization", "y": 44},
   { "dimension": "wpr:shattered", "y": 41},
-  { "dimension": "wpr:beautiful", "y": 47}
+  { "dimension": "wpr:beautiful", "y": 47},
+  { "dimension": "wpr:jump", "y": 47}
 ]
