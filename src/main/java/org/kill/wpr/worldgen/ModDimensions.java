@@ -69,6 +69,11 @@ public class ModDimensions {
             Identifier.of("wpr", "jump")
     );
 
+    public static final RegistryKey<World> ODDITY = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "oddity")
+    );
+
     public static final Set<RegistryKey<World>> HALLUCINATIONS = Set.of(JUMP);
 
     public static boolean isHallucination(Identifier id) {

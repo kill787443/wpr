@@ -1,0 +1,11 @@
+[
+  { "structure": "wpr:oddity_beautiful_tp", "chance": 750 },
+  { "structure": "wpr:oddity_common1", "chance": 10 },
+  { "structure": "wpr:oddity_empty", "chance": 0 },
+  { "structure": "wpr:oddity_infested_tp", "chance": 500 },
+  { "structure": "wpr:oddity_lavacast", "chance": 80 },
+  { "structure": "wpr:oddity_lavafountain", "chance": 100 },
+  { "structure": "wpr:oddity_rare1", "chance": 85 },
+  { "structure": "wpr:oddity_rare2", "chance": 90 },
+  { "structure": "wpr:oddity_time_tp", "chance": 600 }
+]

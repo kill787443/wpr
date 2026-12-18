@@ -26,6 +26,7 @@ public class ModBlocks {
     public static final Block FAKEPORTAL;
     public static final Block JUMPMARKER;
     public static final Block PREJUMPMARKER;
+    public static final Block ODDITYTP;
 
     public static void init() {}
 
@@ -68,9 +69,6 @@ public class ModBlocks {
         SHATTEREDTP = register("shatteredtp", TPBlock.create().onEnter(ModDimensions.SHATTERED).build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "shatteredtp"), new BlockItem(SHATTEREDTP, new Item.Settings()));
 
-        BEAUTIFULTP = register("beautifultp", TPBlock.create().onEnter(ModDimensions.BEAUTIFUL).build());
-        Registry.register(Registries.ITEM, Identifier.of("wpr", "beautifultp"), new BlockItem(BEAUTIFULTP, new Item.Settings()));
-
         FAKEPORTALSOLID = register("fakeportalsolid", new Block(AbstractBlock.Settings.create()
                 .mapColor(MapColor.WHITE)
                 .strength(-1.0F, 3600000.0F)
@@ -93,6 +91,12 @@ public class ModBlocks {
 
         PREJUMPMARKER = register("prejumpmarker", MarkerBlock.create().build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "prejumpmarker"), new BlockItem(PREJUMPMARKER, new Item.Settings()));
+
+        BEAUTIFULTP = register("beautifultp", TPBlock.create().onEnter(ModDimensions.BEAUTIFUL).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "beautifultp"), new BlockItem(BEAUTIFULTP, new Item.Settings()));
+
+        ODDITYTP = register("odditytp", TPBlock.create().onEnter(ModDimensions.ODDITY).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "odditytp"), new BlockItem(ODDITYTP, new Item.Settings()));
     }
 
 }

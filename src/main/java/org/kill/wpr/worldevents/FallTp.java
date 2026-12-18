@@ -18,10 +18,10 @@ public class FallTp implements ServerLivingEntityEvents.AllowDamage{
         if (entity instanceof ServerPlayerEntity player) {} else {return true;}
         if (Hallucination.REPAYING.contains(player.getUuid())) {return true;}
         if (!source.isOf(DamageTypes.FALL)) {return true;}
-        if (player.getWorld().getRegistryKey().equals(ModDimensions.JUMP)) {Hallucination.exit(player); return false;}
+        if (player.getWorld().getRegistryKey().equals(ModDimensions.JUMP)) {Hallucination.exit(player); return true;}
 
-        if (player.getRandom().nextInt(10) == 0) {return true;}
+        if (player.getRandom().nextInt(10) == 0) {return !Hallucination.enter(player, amount, ModDimensions.JUMP);}
 
-        return !Hallucination.enter(player, amount, ModDimensions.JUMP);
+        return true;
     }
 }
