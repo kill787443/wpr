@@ -16,6 +16,8 @@ import net.minecraft.util.Identifier;
 import org.kill.wpr.blocks.ModBlocks;
 import org.kill.wpr.entities.ModEntities;
 import org.kill.wpr.entities.UndyingSpawner;
+import org.kill.wpr.insanity.SanityTicker;
+import org.kill.wpr.insanity.RateLoader;
 import org.kill.wpr.locks.JumpInteractionLock;
 import org.kill.wpr.sounds.ModSounds;
 import org.kill.wpr.worldevents.FallTp;
@@ -47,6 +49,7 @@ public class Wpr implements ModInitializer {
     public void onInitialize() {
         ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new GeneratorLoader());
         ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new DestinationLoader());
+        ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new RateLoader());
 
         Registry.register(Registries.CHUNK_GENERATOR, Identifier.of("wpr", "never"), WorldGenerator.CODEC);
 
@@ -58,6 +61,7 @@ public class Wpr implements ModInitializer {
         ServerTickEvents.END_WORLD_TICK.register(new UndyingSpawner());
         ServerTickEvents.END_WORLD_TICK.register(new UpdateInfestedLight());
         ServerTickEvents.END_WORLD_TICK.register(new JumpEvent());
+        SanityTicker.register();
 
         JumpInteractionLock.register();
 
@@ -70,5 +74,7 @@ public class Wpr implements ModInitializer {
         });
 
         ALLOW_DAMAGE.register(new FallTp());
+
+        WprCommand.register();
     }
 }

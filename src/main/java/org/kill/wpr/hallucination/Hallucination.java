@@ -1,9 +1,6 @@
 package org.kill.wpr.hallucination;
 
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.damage.DamageSources;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
@@ -12,14 +9,12 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.GameMode;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
-import org.kill.wpr.hallucination.HallucinationState;
 import org.kill.wpr.util.SpawnUtil;
 import org.kill.wpr.worldgen.Destination;
+import org.kill.wpr.insanity.RateLoader;
 import org.kill.wpr.worldgen.DestinationLoader;
-import org.kill.wpr.worldgen.ModDimensions;
 
 import java.util.Optional;
 import java.util.Set;

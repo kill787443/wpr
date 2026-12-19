@@ -5,12 +5,9 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.util.Identifier;
 import org.kill.wpr.hallucination.Hallucination;
+import org.kill.wpr.insanity.SanityState;
 import org.kill.wpr.worldgen.ModDimensions;
-
-import java.util.Objects;
-import java.util.Random;
 
 public class FallTp implements ServerLivingEntityEvents.AllowDamage{
     @Override
@@ -20,7 +17,9 @@ public class FallTp implements ServerLivingEntityEvents.AllowDamage{
         if (!source.isOf(DamageTypes.FALL)) {return true;}
         if (player.getWorld().getRegistryKey().equals(ModDimensions.JUMP)) {Hallucination.exit(player); return true;}
 
-        if (player.getRandom().nextInt(10) == 0) {return !Hallucination.enter(player, amount, ModDimensions.JUMP);}
+        SanityState state = SanityState.get(entity.getServer());
+
+        if (player.getRandom().nextInt(15) == 0 && state.getInt(entity.getUuid()) >= 1500) {return !Hallucination.enter(player, amount, ModDimensions.JUMP);}
 
         return true;
     }

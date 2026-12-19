@@ -11,10 +11,10 @@ import net.minecraft.resource.ResourceManager;
 import net.minecraft.util.Identifier;
 
 import java.io.BufferedReader;
-import java.util.*;
+import java.util.List;
 
 public class DestinationLoader implements SimpleSynchronousResourceReloadListener {
-    public static final Codec<List<Destination>> DESTINATION_LIST_CODEC = Destination.CODEC.listOf();
+    public static final Codec<List<Destination>> DIMENSION_LIST_CODEC = Destination.CODEC.listOf();
     public static volatile List<Destination> DESTINATIONS = List.of();
 
     @Override
@@ -26,14 +26,14 @@ public class DestinationLoader implements SimpleSynchronousResourceReloadListene
     public void reload(ResourceManager manager) {
         // evil json shit IS here again yay !!!
         Identifier id = Identifier.of("wpr", "tptoy.json");
-        Resource res = manager.getResource(id).orElseThrow(() -> new RuntimeException("missing teleport list: " + id));
+        Resource res = manager.getResource(id).orElseThrow(() -> new RuntimeException("missing tp list: " + id));
 
         System.out.println("!!!!!!!!!!!!!! wpr junk incoming !!!!!!!!!!!!!!");
 
         try (BufferedReader reader = res.getReader()) {
             JsonElement json = JsonParser.parseReader(reader);
 
-            DataResult<List<Destination>> result = DESTINATION_LIST_CODEC.parse(JsonOps.INSTANCE, json);
+            DataResult<List<Destination>> result = DIMENSION_LIST_CODEC.parse(JsonOps.INSTANCE, json);
             List<Destination> destinations = result.getOrThrow(err -> new RuntimeException("die die die die die die die die die die die die die die die die"));
             System.out.println(id + " -> " + destinations);
 

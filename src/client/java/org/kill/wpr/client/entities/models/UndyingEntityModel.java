@@ -13,7 +13,7 @@ public class UndyingEntityModel extends GeoModel<UndyingEntity> {
 
     @Override
     public Identifier getTextureResource(UndyingEntity animatable) {
-        return Identifier.of("wpr", "textures/entity/undying_0.png");
+        return Identifier.of("wpr", "textures/entity/undying.png");
     }
 
     @Override
