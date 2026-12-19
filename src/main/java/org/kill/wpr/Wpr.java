@@ -14,12 +14,14 @@ import net.minecraft.resource.ResourceType;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import org.kill.wpr.blocks.ModBlocks;
+import org.kill.wpr.entities.FloralSpawner;
 import org.kill.wpr.entities.ModEntities;
 import org.kill.wpr.entities.UndyingSpawner;
 import org.kill.wpr.insanity.SanityTicker;
 import org.kill.wpr.insanity.RateLoader;
 import org.kill.wpr.locks.JumpInteractionLock;
 import org.kill.wpr.sounds.ModSounds;
+import org.kill.wpr.worldevents.DreamManager;
 import org.kill.wpr.worldevents.FallTp;
 import org.kill.wpr.worldevents.JumpEvent;
 import org.kill.wpr.worldevents.SleepTeleporter;
@@ -59,6 +61,7 @@ public class Wpr implements ModInitializer {
         ModSounds.init();
 
         ServerTickEvents.END_WORLD_TICK.register(new UndyingSpawner());
+        ServerTickEvents.END_WORLD_TICK.register(new FloralSpawner());
         ServerTickEvents.END_WORLD_TICK.register(new UpdateInfestedLight());
         ServerTickEvents.END_WORLD_TICK.register(new JumpEvent());
         SanityTicker.register();
@@ -76,5 +79,8 @@ public class Wpr implements ModInitializer {
         ALLOW_DAMAGE.register(new FallTp());
 
         WprCommand.register();
+
+        DreamManager.register();
+
     }
 }

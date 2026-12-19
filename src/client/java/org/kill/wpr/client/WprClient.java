@@ -7,6 +7,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 import org.kill.wpr.client.entities.renderer.FloralEntityRenderer;
 import org.kill.wpr.client.entities.renderer.OpticJumpEntityRenderer;
+import org.kill.wpr.client.entities.renderer.OpticStalkEntityRenderer;
 import org.kill.wpr.client.entities.renderer.UndyingEntityRenderer;
 import org.kill.wpr.entities.ModEntities;
 import org.ladysnake.satin.api.event.ShaderEffectRenderCallback;
@@ -48,6 +49,7 @@ public class WprClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.UNDYING, UndyingEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.OPTICJUMP, OpticJumpEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.FLORAL, FloralEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.OPTICSTALK, OpticStalkEntityRenderer::new);
 
     }
 }

@@ -8,6 +8,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.TeleportTarget;
+import org.kill.wpr.insanity.SanityState;
 import org.kill.wpr.util.SpawnUtil;
 import org.kill.wpr.worldgen.Destination;
 import org.kill.wpr.insanity.RateLoader;
@@ -25,36 +26,44 @@ public class SleepTeleporter {
         if (!(entity instanceof ServerPlayerEntity player)) return;
         if (player.getWorld().isClient) return;
         if (!player.getWorld().getRegistryKey().getValue().equals(ServerWorld.OVERWORLD.getValue())) return;
+
+
+        MinecraftServer server = player.getServer();
+        assert server != null;
+
+        int insanity = SanityState.get(server).getInt(player.getUuid());
+        double dreamChance = 0.01 + insanity * 0.0001;
+        if (player.getRandom().nextDouble() < dreamChance) {
+            player.wakeUp(true, true);
+            if (DreamManager.startDream(player)) return;
+        }
+
         if (player.getWorld().getRandom().nextInt(10) != 0) return;
 
-        var ref = new Object() {
-            ServerWorld destWorld;
+        player.wakeUp(true, true);
 
-            {
-                MinecraftServer server = player.getServer();
-                assert server != null;
-                destWorld = server.getWorld(ModDimensions.GARDEN);
-            }
-        };
-
-        if (player.getRandom().nextInt(1) == 0) {
-            MinecraftServer server = player.getServer();
-            assert server != null;
-            ref.destWorld = server.getWorld(ModDimensions.THREAD);}
-        if (ref.destWorld == null) return;
+        ServerWorld destWorld;
+        if (player.getRandom().nextInt(2) == 0) {
+            destWorld = server.getWorld(ModDimensions.THREAD);
+        } else {
+            destWorld = server.getWorld(ModDimensions.GARDEN);
+        }
 
         Optional<Destination> dest = DestinationLoader.DESTINATIONS.stream()
-                .filter(d -> d.dimension().equals(ref.destWorld.getRegistryKey().getValue()))
+                .filter(d -> {
+                    assert destWorld != null;
+                    return d.dimension().equals(destWorld.getRegistryKey().getValue());
+                })
                 .findFirst();
         int targetY = dest.map(Destination::y).orElse(64);
 
         int startX = (int) player.getX();
         int startZ = (int) player.getZ();
-        BlockPos safe = SpawnUtil.findSafeSpot(ref.destWorld, startX, targetY, startZ, 10);
+        BlockPos safe = SpawnUtil.findSafeSpot(destWorld, startX, targetY, startZ, 10);
         BlockPos finalPos = safe != null ? safe : new BlockPos(startX, targetY, startZ);
 
         player.teleportTo(new TeleportTarget(
-                ref.destWorld,
+                destWorld,
                 Vec3d.ofBottomCenter(finalPos),
                 Vec3d.ZERO,
                 player.getYaw(),

@@ -26,7 +26,7 @@ public class UpdateInfestedLight implements ServerTickEvents.EndWorldTick {
         if (!world.getRegistryKey().getValue().equals(INFESTED)) {
             return;
         }
-        
+
         Set<UUID> present = world.getPlayers().stream()
                 .map(PlayerEntity::getUuid)
                 .collect(Collectors.toSet());
@@ -79,14 +79,19 @@ public class UpdateInfestedLight implements ServerTickEvents.EndWorldTick {
 
     private BlockPos findTargetPos(ServerWorld world, PlayerEntity player) {
         BlockPos headPos = player.getBlockPos().up(2);
-        if (world.getBlockState(headPos).isAir()) {
+        if (isFree(world, headPos)) {
             return headPos;
         }
         BlockPos chestPos = player.getBlockPos().up();
-        if (world.getBlockState(chestPos).isAir()) {
+        if (isFree(world, chestPos)) {
             return chestPos;
         }
         return null;
+    }
+
+    private boolean isFree(ServerWorld world, BlockPos pos) {
+        var state = world.getBlockState(pos);
+        return state.isAir() || state.isOf(Blocks.LIGHT);
     }
 
     private void placeLight(ServerWorld world, BlockPos pos) {
