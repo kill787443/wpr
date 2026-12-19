@@ -1,8 +1,11 @@
 package org.kill.wpr.worldevents;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.kill.wpr.hallucination.Hallucination;
+import org.kill.wpr.hallucination.HallucinationState;
+import org.kill.wpr.insanity.SanityState;
 import org.kill.wpr.worldgen.ModDimensions;
 
 import java.util.*;
@@ -12,7 +15,7 @@ public class DreamManager {
     private static final int DREAM_TICKS = 300; // 15 seconds
 
     public static boolean startDream(ServerPlayerEntity player) {
-        if (Hallucination.enter(player, 0, ModDimensions.FOREST)) {DREAMERS.put(player.getUuid(), 300); return true;} else {return false;}
+        if (Hallucination.enter(player, 0, ModDimensions.FOREST)) {DREAMERS.put(player.getUuid(), DREAM_TICKS); return true;} else {return false;}
     }
 
     public static void register() {
@@ -33,6 +36,19 @@ public class DreamManager {
                 if (player != null) {wake(player);}
                 DREAMERS.remove(uuid);
             }
+        });
+
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+            if (entity instanceof ServerPlayerEntity player
+                    && player.getWorld().getRegistryKey().equals(ModDimensions.FOREST)
+                    && HallucinationState.get(player.getServer()).has(player.getUuid())) {
+                SanityState state = SanityState.get(player.getServer());
+
+                state.add(player.getUuid(), 1000);
+                wake(player);
+                return false;
+            }
+            return true;
         });
     }
 

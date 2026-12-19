@@ -32,7 +32,7 @@ public class SleepTeleporter {
         assert server != null;
 
         int insanity = SanityState.get(server).getInt(player.getUuid());
-        double dreamChance = 0.01 + insanity * 0.0001;
+        double dreamChance = 0.01 + insanity * 0.00006;
         if (player.getRandom().nextDouble() < dreamChance) {
             player.wakeUp(true, true);
             if (DreamManager.startDream(player)) return;
