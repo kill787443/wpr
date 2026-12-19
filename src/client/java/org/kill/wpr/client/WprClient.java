@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
+import org.kill.wpr.client.entities.renderer.FloralEntityRenderer;
 import org.kill.wpr.client.entities.renderer.OpticJumpEntityRenderer;
 import org.kill.wpr.client.entities.renderer.UndyingEntityRenderer;
 import org.kill.wpr.entities.ModEntities;
@@ -46,6 +47,7 @@ public class WprClient implements ClientModInitializer {
 
         EntityRendererRegistry.register(ModEntities.UNDYING, UndyingEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.OPTICJUMP, OpticJumpEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.FLORAL, FloralEntityRenderer::new);
 
     }
 }

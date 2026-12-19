@@ -10,10 +10,12 @@ import net.minecraft.util.Identifier;
 public class ModEntities {
     public static final EntityType<UndyingEntity> UNDYING = Registry.register(Registries.ENTITY_TYPE, Identifier.of("wpr", "undying"), EntityType.Builder.create(UndyingEntity::new, SpawnGroup.MISC).dimensions(0.6F, 0.6F).build());
     public static final EntityType<OpticJumpEntity> OPTICJUMP = Registry.register(Registries.ENTITY_TYPE, Identifier.of("wpr", "opticjump"), EntityType.Builder.create(OpticJumpEntity::new, SpawnGroup.MISC).build());
+    public static final EntityType<FloralEntity> FLORAL = Registry.register(Registries.ENTITY_TYPE, Identifier.of("wpr", "floral"), EntityType.Builder.create(FloralEntity::new, SpawnGroup.MISC).build());
 
     static {
         FabricDefaultAttributeRegistry.register(UNDYING, UndyingEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(OPTICJUMP, OpticJumpEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(FLORAL, FloralEntity.createAttributes());
     }
 
     public static void init() {}
