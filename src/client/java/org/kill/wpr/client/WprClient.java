@@ -17,18 +17,6 @@ import org.ladysnake.satin.api.managed.ManagedShaderEffect;
 import org.ladysnake.satin.api.managed.ShaderEffectManager;
 
 public class WprClient implements ClientModInitializer {
-    private static final ManagedShaderEffect GRAYSCALE =
-            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/grayscale.json"));
-
-    private static final ManagedShaderEffect BW =
-            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/sbw.json"));
-
-    private static final ManagedShaderEffect SAN =
-            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/san.json"));
-
-    private static final ManagedShaderEffect JPEG =
-            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/jpeg.json"));
-
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
