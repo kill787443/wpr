@@ -13,7 +13,6 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
 import org.kill.wpr.util.SpawnUtil;
 import org.kill.wpr.worldgen.Destination;
-import org.kill.wpr.insanity.RateLoader;
 import org.kill.wpr.worldgen.DestinationLoader;
 
 import java.util.Optional;

@@ -6,7 +6,6 @@ import net.minecraft.client.render.entity.model.EntityModelLayers;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.minecraft.util.Identifier;
 import org.kill.wpr.entities.FloralEntity;
-import org.kill.wpr.entities.OpticJumpEntity;
 
 public class FloralEntityRenderer extends BipedEntityRenderer<FloralEntity, PlayerEntityModel<FloralEntity>> {
     private static final Identifier TEXTURE = Identifier.of("wpr", "textures/entity/floral.png");

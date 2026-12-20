@@ -1,10 +1,8 @@
 package org.kill.wpr.entities;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.block.entity.VaultBlockEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.random.Random;
@@ -13,8 +11,6 @@ import org.kill.wpr.insanity.SanityState;
 import org.kill.wpr.util.SpawnUtil;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.Set;
 
 public class OpticStalkSpawner implements ServerTickEvents.EndWorldTick {
     private int tickCounter = 0;

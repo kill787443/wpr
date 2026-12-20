@@ -1,4 +1,4 @@
-package org.kill.wpr.worldgen;
+package org.kill.wpr.util;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.block.Block;

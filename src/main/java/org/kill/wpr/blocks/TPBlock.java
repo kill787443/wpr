@@ -1,10 +1,6 @@
 package org.kill.wpr.blocks;
 
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.MapColor;
+import net.minecraft.block.*;
 import net.minecraft.entity.Entity;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -15,7 +11,6 @@ import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
 import org.kill.wpr.util.SpawnUtil;
 import org.kill.wpr.worldgen.Destination;
-import org.kill.wpr.insanity.RateLoader;
 import org.kill.wpr.worldgen.DestinationLoader;
 
 import java.util.Optional;

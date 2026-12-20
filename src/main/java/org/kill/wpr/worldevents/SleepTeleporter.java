@@ -11,7 +11,6 @@ import net.minecraft.world.TeleportTarget;
 import org.kill.wpr.insanity.SanityState;
 import org.kill.wpr.util.SpawnUtil;
 import org.kill.wpr.worldgen.Destination;
-import org.kill.wpr.insanity.RateLoader;
 import org.kill.wpr.worldgen.DestinationLoader;
 import org.kill.wpr.worldgen.ModDimensions;
 

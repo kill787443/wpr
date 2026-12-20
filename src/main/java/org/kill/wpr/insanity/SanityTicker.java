@@ -2,6 +2,7 @@ package org.kill.wpr.insanity;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.network.ServerPlayerEntity;
+
 import java.util.Optional;
 
 public class SanityTicker {

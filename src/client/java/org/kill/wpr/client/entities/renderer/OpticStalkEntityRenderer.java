@@ -5,7 +5,6 @@ import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.model.EntityModelLayers;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.minecraft.util.Identifier;
-import org.kill.wpr.entities.OpticJumpEntity;
 import org.kill.wpr.entities.OpticStalkEntity;
 
 public class OpticStalkEntityRenderer extends BipedEntityRenderer<OpticStalkEntity, PlayerEntityModel<OpticStalkEntity>> {

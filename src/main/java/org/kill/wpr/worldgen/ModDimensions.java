@@ -5,8 +5,6 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 
-import java.util.Set;
-
 public class ModDimensions {
 
     public static final RegistryKey<World> MINESHAFT = RegistryKey.of(

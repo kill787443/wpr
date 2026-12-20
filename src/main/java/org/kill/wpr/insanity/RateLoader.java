@@ -9,10 +9,9 @@ import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.resource.Resource;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.util.Identifier;
-import org.kill.wpr.worldgen.Destination;
 
 import java.io.BufferedReader;
-import java.util.*;
+import java.util.List;
 
 public class RateLoader implements SimpleSynchronousResourceReloadListener {
     public static final Codec<List<Rate>> RATE_LIST_CODEC = Rate.CODEC.listOf();
