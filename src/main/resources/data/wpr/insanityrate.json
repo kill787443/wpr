@@ -1,15 +1,15 @@
 [
-  { "dimension": "wpr:nostalgia", "rate": 0},
-  { "dimension": "wpr:raised", "rate": 0},
-  { "dimension": "wpr:mineshaft", "rate": 0},
+  { "dimension": "wpr:nostalgia", "rate": 25},
+  { "dimension": "wpr:raised", "rate": 50},
+  { "dimension": "wpr:mineshaft", "rate": 90},
   { "dimension": "wpr:infested", "rate": 100},
-  { "dimension": "wpr:garden", "rate": 0},
-  { "dimension": "wpr:forest", "rate": 0},
-  { "dimension": "wpr:time", "rate": 0},
-  { "dimension": "wpr:thread", "rate": 0},
-  { "dimension": "wpr:realization", "rate": 0},
-  { "dimension": "wpr:shattered", "rate": 0},
-  { "dimension": "wpr:beautiful", "rate": 0},
-  { "dimension": "wpr:jump", "rate": 0},
-  { "dimension": "wpr:oddity", "rate": 0}
+  { "dimension": "wpr:garden", "rate": 20},
+  { "dimension": "wpr:forest", "rate": 85},
+  { "dimension": "wpr:time", "rate": 205},
+  { "dimension": "wpr:thread", "rate": 50},
+  { "dimension": "wpr:realization", "rate": 20},
+  { "dimension": "wpr:shattered", "rate": 80},
+  { "dimension": "wpr:beautiful", "rate": -90},
+  { "dimension": "wpr:jump", "rate": 5},
+  { "dimension": "wpr:oddity", "rate": 85}
 ]

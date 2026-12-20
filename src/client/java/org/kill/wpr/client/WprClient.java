@@ -1,20 +1,20 @@
 package org.kill.wpr.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.World;
 import org.kill.wpr.client.entities.renderer.FloralEntityRenderer;
 import org.kill.wpr.client.entities.renderer.OpticJumpEntityRenderer;
 import org.kill.wpr.client.entities.renderer.OpticStalkEntityRenderer;
 import org.kill.wpr.client.entities.renderer.UndyingEntityRenderer;
+import org.kill.wpr.client.shaders.ShaderSwitcher;
+import org.kill.wpr.client.xaero.XaeroCompat;
 import org.kill.wpr.entities.ModEntities;
 import org.ladysnake.satin.api.event.ShaderEffectRenderCallback;
 import org.ladysnake.satin.api.managed.ManagedShaderEffect;
 import org.ladysnake.satin.api.managed.ShaderEffectManager;
-
-import java.util.Objects;
 
 public class WprClient implements ClientModInitializer {
     private static final ManagedShaderEffect GRAYSCALE =
@@ -31,19 +31,9 @@ public class WprClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ShaderEffectRenderCallback.EVENT.register(tickDelta -> {
-            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "nostalgia"))) {
-                GRAYSCALE.render(tickDelta);
-            }
-            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "infested"))) {
-                BW.render(tickDelta);
-            }
-            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "forest"))) {
-                SAN.render(tickDelta);
-            }
-            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "jump"))) {
-                JPEG.render(tickDelta);
-            }
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            assert MinecraftClient.getInstance().player != null;
+            XaeroCompat.tick(MinecraftClient.getInstance().player);
         });
 
         EntityRendererRegistry.register(ModEntities.UNDYING, UndyingEntityRenderer::new);
@@ -51,5 +41,6 @@ public class WprClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.FLORAL, FloralEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.OPTICSTALK, OpticStalkEntityRenderer::new);
 
+        ShaderSwitcher.register();
     }
 }

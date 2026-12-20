@@ -2,6 +2,7 @@ package org.kill.wpr.worldevents;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.kill.wpr.hallucination.Hallucination;
 import org.kill.wpr.hallucination.HallucinationState;
@@ -33,8 +34,7 @@ public class DreamManager {
 
             for (UUID uuid : finished) {
                 ServerPlayerEntity player = server.getPlayerManager().getPlayer(uuid);
-                if (player != null) {wake(player);}
-                DREAMERS.remove(uuid);
+                if (player != null) {wake(player);} else DREAMERS.remove(uuid);
             }
         });
 
@@ -50,9 +50,18 @@ public class DreamManager {
             }
             return true;
         });
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayerEntity player = handler.player;
+            if (player.getWorld().getRegistryKey().equals(ModDimensions.FOREST)
+                    && HallucinationState.get(server).has(player.getUuid())) {
+                DREAMERS.put(player.getUuid(), DREAM_TICKS);
+            }
+        });
     }
 
     private static void wake(ServerPlayerEntity player) {
+        DREAMERS.remove(player.getUuid());
         Hallucination.exit(player);
         player.getServer().getOverworld().setTimeOfDay(1000);
     }

@@ -16,6 +16,7 @@ import net.minecraft.util.Identifier;
 import org.kill.wpr.blocks.ModBlocks;
 import org.kill.wpr.entities.FloralSpawner;
 import org.kill.wpr.entities.ModEntities;
+import org.kill.wpr.entities.OpticStalkSpawner;
 import org.kill.wpr.entities.UndyingSpawner;
 import org.kill.wpr.insanity.SanityTicker;
 import org.kill.wpr.insanity.RateLoader;
@@ -62,6 +63,7 @@ public class Wpr implements ModInitializer {
 
         ServerTickEvents.END_WORLD_TICK.register(new UndyingSpawner());
         ServerTickEvents.END_WORLD_TICK.register(new FloralSpawner());
+        ServerTickEvents.END_WORLD_TICK.register(new OpticStalkSpawner());
         ServerTickEvents.END_WORLD_TICK.register(new UpdateInfestedLight());
         ServerTickEvents.END_WORLD_TICK.register(new JumpEvent());
         SanityTicker.register();

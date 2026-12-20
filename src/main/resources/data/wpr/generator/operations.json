@@ -1,0 +1,8 @@
+[
+  { "structure": "wpr:operations_commons", "chance": 0 },
+  { "structure": "wpr:operations_gaybeds", "chance": 70 },
+  { "structure": "wpr:operations_idiotcrafting", "chance": 60 },
+  { "structure": "wpr:operations_lorematpat", "chance": 150 },
+  { "structure": "wpr:operations_mineshaft", "chance": 145 },
+  { "structure": "wpr:operations_wreckage", "chance": 40 }
+]

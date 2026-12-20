@@ -116,7 +116,7 @@ public class Hallucination {
         REPAYING.add(player.getUuid());
 
         try {
-            if (damage > 0) {player.damage(player.getDamageSources().fall(), damage);}
+            if (damage > 0) {System.out.println(damage + " -> " + player.damage(player.getDamageSources().fall(), damage));}
             state.remove(player.getUuid());
         }
         finally {REPAYING.remove(player.getUuid());}

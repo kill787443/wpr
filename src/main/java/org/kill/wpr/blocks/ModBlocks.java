@@ -27,6 +27,7 @@ public class ModBlocks {
     public static final Block JUMPMARKER;
     public static final Block PREJUMPMARKER;
     public static final Block ODDITYTP;
+    public static final Block OPERATIONSTP;
 
     public static void init() {}
 
@@ -97,6 +98,9 @@ public class ModBlocks {
 
         ODDITYTP = register("odditytp", TPBlock.create().onEnter(ModDimensions.ODDITY).build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "odditytp"), new BlockItem(ODDITYTP, new Item.Settings()));
+
+        OPERATIONSTP = register("operationstp", TPBlock.create().onEnter(ModDimensions.OPERATIONS).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "operationstp"), new BlockItem(OPERATIONSTP, new Item.Settings()));
     }
 
 }
