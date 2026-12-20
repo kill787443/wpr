@@ -32,7 +32,7 @@ public class WprClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            assert MinecraftClient.getInstance().player != null;
+            if (MinecraftClient.getInstance().player == null) {return;}
             XaeroCompat.tick(MinecraftClient.getInstance().player);
         });
 
