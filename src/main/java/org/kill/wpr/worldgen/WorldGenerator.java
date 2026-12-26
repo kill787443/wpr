@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.structure.StructurePlacementData;
 import net.minecraft.structure.StructureTemplate;
+import net.minecraft.util.BlockRotation;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.ChunkRegion;
@@ -138,10 +139,26 @@ public class WorldGenerator extends ChunkGenerator {
         }
 
         if (winner != null) {
-            Optional<StructureTemplate> template = sw.getStructureTemplateManager().getTemplate(winner.structure());
-            template.ifPresent(t -> {
-                t.place(world, chunkStart, chunkStart, new StructurePlacementData(), random, 2);
-            });
+            final Room chosen = winner;
+            StructureTemplate template = sw.getStructureTemplateManager()
+                    .getTemplate(chosen.structure())
+                    .orElseThrow(() -> new RuntimeException("missing structure file: " + chosen.structure()));
+
+            StructurePlacementData data = new StructurePlacementData();
+            BlockRotation rotation = chosen.rotate() ? BlockRotation.random(random) : BlockRotation.NONE;
+            data.setRotation(rotation);
+
+            int sx = template.getSize().getX();
+            int sz = template.getSize().getZ();
+
+            BlockPos pos = switch (rotation) {
+                case NONE -> chunkStart;
+                case CLOCKWISE_90 -> chunkStart.add(sz - 1, 0, 0);
+                case COUNTERCLOCKWISE_90 -> chunkStart.add(0, 0, sx - 1);
+                case CLOCKWISE_180 -> chunkStart.add(sx - 1, 0, sz - 1);
+            };
+
+            template.place(world, pos, pos, data, random, 2);
         }
     }
 }

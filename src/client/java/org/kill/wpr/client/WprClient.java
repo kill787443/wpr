@@ -4,10 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.MinecraftClient;
-import org.kill.wpr.client.entities.renderer.FloralEntityRenderer;
-import org.kill.wpr.client.entities.renderer.OpticJumpEntityRenderer;
-import org.kill.wpr.client.entities.renderer.OpticStalkEntityRenderer;
-import org.kill.wpr.client.entities.renderer.UndyingEntityRenderer;
+import org.kill.wpr.client.entities.renderer.*;
 import org.kill.wpr.client.shaders.ShaderSwitcher;
 import org.kill.wpr.client.xaero.XaeroCompat;
 import org.kill.wpr.entities.ModEntities;
@@ -24,6 +21,8 @@ public class WprClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.OPTICJUMP, OpticJumpEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.FLORAL, FloralEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.OPTICSTALK, OpticStalkEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.UNTELLINGCHASE, UntellingChaseEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.UNRAVELED, UnraveledEntityRenderer::new);
 
         ShaderSwitcher.register();
     }

@@ -12,12 +12,16 @@ public class ModEntities {
     public static final EntityType<OpticJumpEntity> OPTICJUMP = Registry.register(Registries.ENTITY_TYPE, Identifier.of("wpr", "opticjump"), EntityType.Builder.create(OpticJumpEntity::new, SpawnGroup.MISC).build());
     public static final EntityType<FloralEntity> FLORAL = Registry.register(Registries.ENTITY_TYPE, Identifier.of("wpr", "floral"), EntityType.Builder.create(FloralEntity::new, SpawnGroup.MISC).build());
     public static final EntityType<OpticStalkEntity> OPTICSTALK = Registry.register(Registries.ENTITY_TYPE, Identifier.of("wpr", "opticstalk"), EntityType.Builder.create(OpticStalkEntity::new, SpawnGroup.MISC).build());
+    public static final EntityType<UntellingChaseEntity> UNTELLINGCHASE = Registry.register(Registries.ENTITY_TYPE, Identifier.of("wpr", "untellingchase"), EntityType.Builder.create(UntellingChaseEntity::new, SpawnGroup.MISC).build());
+    public static final EntityType<UnraveledEntity> UNRAVELED = Registry.register(Registries.ENTITY_TYPE, Identifier.of("wpr", "unraveled"), EntityType.Builder.create(UnraveledEntity::new, SpawnGroup.MISC).build());
 
     static {
         FabricDefaultAttributeRegistry.register(UNDYING, UndyingEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(OPTICJUMP, OpticJumpEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(FLORAL, FloralEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(OPTICSTALK, OpticStalkEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(UNTELLINGCHASE, UntellingChaseEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(UNRAVELED, UnraveledEntity.createAttributes());
     }
 
     public static void init() {}

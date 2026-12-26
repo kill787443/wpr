@@ -1,0 +1,4 @@
+[
+  { "structure": "wpr:nostalgia_common1", "chance": 0 },
+  { "structure": "wpr:sleeproom", "chance": 50, "rotate": true }
+]

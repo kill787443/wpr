@@ -21,16 +21,18 @@ public class ShaderSwitcher {
 
     public static void register() {
         ShaderEffectRenderCallback.EVENT.register(tickDelta -> {
-            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "nostalgia"))) {
+            Identifier world = MinecraftClient.getInstance().world.getRegistryKey().getValue();
+
+            if (world.equals(Identifier.of("wpr", "nostalgia"))) {
                 GRAYSCALE.render(tickDelta);
             }
-            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "infested"))) {
+            if (world.equals(Identifier.of("wpr", "infested"))) {
                 BW.render(tickDelta);
             }
-            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "forest"))) {
+            if (world.equals(Identifier.of("wpr", "forest"))) {
                 SAN.render(tickDelta);
             }
-            if (MinecraftClient.getInstance().world.getRegistryKey().getValue().equals(Identifier.of("wpr", "jump"))) {
+            if (world.equals(Identifier.of("wpr", "jump")) || world.equals(Identifier.of("wpr", "sleep"))) {
                 JPEG.render(tickDelta);
             }
         });

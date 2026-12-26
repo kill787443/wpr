@@ -22,3 +22,4 @@ run
 
 *.bak
 /wpr-keystore.jks
+/jararchive/

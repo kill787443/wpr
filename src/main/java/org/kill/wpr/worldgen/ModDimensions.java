@@ -76,4 +76,9 @@ public class ModDimensions {
             RegistryKeys.WORLD,
             Identifier.of("wpr", "operations")
     );
+
+    public static final RegistryKey<World> SLEEP = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "sleep")
+    );
 }

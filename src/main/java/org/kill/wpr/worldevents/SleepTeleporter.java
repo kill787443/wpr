@@ -8,6 +8,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.TeleportTarget;
+import org.kill.wpr.hallucination.Hallucination;
 import org.kill.wpr.insanity.SanityState;
 import org.kill.wpr.util.SpawnUtil;
 import org.kill.wpr.worldgen.Destination;
@@ -34,7 +35,7 @@ public class SleepTeleporter {
         double dreamChance = 0.01 + insanity * 0.00006;
         if (player.getRandom().nextDouble() < dreamChance) {
             player.wakeUp(true, true);
-            if (DreamManager.startDream(player)) return;
+            if (player.getRandom().nextInt(6) != 5) {if (DreamManager.startDream(player)) return;} else {if (Hallucination.enter(player, 0, ModDimensions.SLEEP)) return;}
         }
 
         if (player.getWorld().getRandom().nextInt(10) != 0) return;
