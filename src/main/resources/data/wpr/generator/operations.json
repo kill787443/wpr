@@ -1,8 +1,8 @@
 [
   { "structure": "wpr:operations_commons", "chance": 0, "rotate": true },
-  { "structure": "wpr:operations_gaybeds", "chance": 70, "rotate": true },
-  { "structure": "wpr:operations_idiotcrafting", "chance": 60, "rotate": true },
-  { "structure": "wpr:operations_lorematpat", "chance": 150, "rotate": true },
-  { "structure": "wpr:operations_mineshaft", "chance": 145, "rotate": true },
-  { "structure": "wpr:operations_wreckage", "chance": 40, "rotate": true }
+  { "structure": "wpr:operations_gaybeds", "chance": 90, "rotate": true },
+  { "structure": "wpr:operations_idiotcrafting", "chance": 200, "rotate": true },
+  { "structure": "wpr:operations_lorematpat", "chance": 170, "rotate": true },
+  { "structure": "wpr:operations_mineshaft", "chance": 250, "rotate": true },
+  { "structure": "wpr:operations_wreckage", "chance": 60, "rotate": true }
 ]

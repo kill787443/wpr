@@ -46,10 +46,7 @@
 					"name": "sword",
 					"parent": "Right Arm",
 					"pivot": [-6, 12, -2],
-					"rotation": [45, 0, 0],
-					"cubes": [
-						{"origin": [-7, 9, -3], "size": [2, 14, 2], "pivot": [-6, 12, -2], "rotation": [45, 0, 0], "uv": [10, 0]}
-					]
+					"rotation": [45, 0, 0]
 				},
 				{
 					"name": "Left Arm",

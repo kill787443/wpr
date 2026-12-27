@@ -15,7 +15,7 @@ public class UntellingChaseEntityRenderer extends GeoEntityRenderer<UntellingCha
         super(ctx, new UntellingChaseEntityModel());
         addRenderLayer(new BlockAndItemGeoLayer<UntellingChaseEntity>(this,
                 (bone, entity) -> bone.getName().equals("sword")
-                        ? new ItemStack(Items.DIAMOND_SWORD) : null,
+                        ? entity.getMainHandStack() : null,
                 (bone, entity) -> null) {
             @Override
             protected ModelTransformationMode getTransformTypeForStack(GeoBone bone, ItemStack stack, UntellingChaseEntity entity) {

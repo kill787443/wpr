@@ -15,7 +15,7 @@ public class UnraveledEntityRenderer extends GeoEntityRenderer<UnraveledEntity> 
         super(ctx, new UnraveledEntityModel());
         addRenderLayer(new BlockAndItemGeoLayer<>(this,
                 (bone, entity) -> bone.getName().equals("sword")
-                        ? new ItemStack(Items.GOLDEN_SWORD) : null,
+                        ? entity.getMainHandStack() : null,
                 (bone, entity) -> null) {
             @Override
             protected ModelTransformationMode getTransformTypeForStack(GeoBone bone, ItemStack stack, UnraveledEntity entity) {
