@@ -49,5 +49,13 @@
         "stream": true
       }
     ]
+  },
+  "threehundredtwentyeight": {
+    "sounds": [
+      {
+        "name": "wpr:threehundredtwentyeight",
+        "stream": true
+      }
+    ]
   }
 }

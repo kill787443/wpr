@@ -28,7 +28,7 @@ public class UntellingSpawner implements ServerTickEvents.EndWorldTick {
         boolean entityExists = false;
         for (ServerPlayerEntity player : players) {
             Box hugeBox = new Box(-500, -500, -500, 500, 500, 500).offset(player.getBlockPos());
-            List<FloralEntity> existing = world.getEntitiesByClass(FloralEntity.class, hugeBox, e -> true);
+            List<UntellingChaseEntity> existing = world.getEntitiesByClass(UntellingChaseEntity.class, hugeBox, e -> true);
             if (!existing.isEmpty()) {
                 entityExists = true;
                 break;
@@ -52,7 +52,7 @@ public class UntellingSpawner implements ServerTickEvents.EndWorldTick {
             BlockPos safePos = SpawnUtil.findSafeSpot(world, x, 42, z, 5);
 
             if (safePos != null) {
-                FloralEntity entity = new FloralEntity(ModEntities.FLORAL, world);
+                UntellingChaseEntity entity = new UntellingChaseEntity(ModEntities.UNTELLINGCHASE, world);
                 entity.refreshPositionAndAngles(safePos.getX() + 0.5, safePos.getY(), safePos.getZ() + 0.5, 0, 0);
                 world.spawnEntity(entity);
                 break;

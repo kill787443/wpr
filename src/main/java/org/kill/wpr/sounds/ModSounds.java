@@ -11,6 +11,7 @@ public class ModSounds {
     public static final SoundEvent CLOCK = register("clock");
     public static final SoundEvent PRETTY = register("pretty");
     public static final SoundEvent JUMP = register("jump");
+    public static final SoundEvent THREEHUNDREDTWENTYEIGHT = register("threehundredtwentyeight");
 
     private static SoundEvent register(String id) {
         Identifier identifier = Identifier.of("wpr", id);

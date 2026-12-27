@@ -30,6 +30,13 @@ public class HallucinationCommand {
                     Hallucination.enter(player, 0, ModDimensions.JUMP);
 
                     return 1;
+                }))
+                .then(literal("forest").executes(context -> {
+                    ServerPlayerEntity player = context.getSource().getPlayer();
+
+                    Hallucination.enter(player, 0, ModDimensions.FOREST);
+
+                    return 1;
                 }));
     }
 }
