@@ -19,6 +19,9 @@ public class ShaderSwitcher {
     private static final ManagedShaderEffect JPEG =
             ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/jpeg.json"));
 
+    private static final ManagedShaderEffect CAMCORDER =
+            ShaderEffectManager.getInstance().manage(Identifier.of("wpr", "shaders/post/camcorder.json"));
+
     public static void register() {
         ShaderEffectRenderCallback.EVENT.register(tickDelta -> {
             Identifier world = MinecraftClient.getInstance().world.getRegistryKey().getValue();
@@ -34,6 +37,9 @@ public class ShaderSwitcher {
             }
             if (world.equals(Identifier.of("wpr", "jump")) || world.equals(Identifier.of("wpr", "sleep"))) {
                 JPEG.render(tickDelta);
+            }
+            if (world.equals(Identifier.of("wpr", "operations"))) {
+                CAMCORDER.render(tickDelta);
             }
         });
     }

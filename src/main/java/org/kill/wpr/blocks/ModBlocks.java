@@ -1,9 +1,11 @@
 package org.kill.wpr.blocks;
 
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.MapColor;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -31,13 +33,8 @@ public class ModBlocks {
     public static final Block PREJUMPMARKER;
     public static final Block ODDITYTP;
     public static final Block OPERATIONSTP;
-
-    public static void init() {}
-
-    private static Block register(String name, Block block) {
-        Registry.register(Registries.BLOCK, Identifier.of("wpr", name), block);
-        return block;
-    }
+    public static final Block PLAINSGLASS;
+    public static final BlockEntityType<PlainsGlassBlockEntity> PLAINS_GLASS_BE;
 
     static {
         OVERWORLDTP = register("overworldtp", TPBlock.create().onEnter(World.OVERWORLD).build());
@@ -104,6 +101,18 @@ public class ModBlocks {
 
         OPERATIONSTP = register("operationstp", TPBlock.create().onEnter(ModDimensions.OPERATIONS).build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "operationstp"), new BlockItem(OPERATIONSTP, new Item.Settings()));
+
+        PLAINSGLASS = register("plainsglass", new PlainsGlassBlock(AbstractBlock.Settings.create().nonOpaque().strength(-1, 3600000).luminance(state -> 15)));
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "plainsglass"), new BlockItem(PLAINSGLASS, new Item.Settings()));
+        PLAINS_GLASS_BE = Registry.register(Registries.BLOCK_ENTITY_TYPE, Identifier.of("wpr", "plainsglass"), FabricBlockEntityTypeBuilder.create(PlainsGlassBlockEntity::new, PLAINSGLASS).build());
+
     }
 
+    public static void init() {
+    }
+
+    private static Block register(String name, Block block) {
+        Registry.register(Registries.BLOCK, Identifier.of("wpr", name), block);
+        return block;
+    }
 }

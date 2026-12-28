@@ -13,6 +13,11 @@ import org.kill.wpr.client.shaders.ShaderSwitcher;
 import org.kill.wpr.client.xaero.XaeroCompat;
 import org.kill.wpr.commands.SanityCommand;
 import org.kill.wpr.entities.ModEntities;
+import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.minecraft.client.render.RenderLayer;
+import org.kill.wpr.blocks.ModBlocks;
+import org.kill.wpr.client.blocks.PlainsGlassRenderer;
 
 import static net.minecraft.server.command.CommandManager.literal;
 
@@ -32,6 +37,9 @@ public class WprClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.UNRAVELED, UnraveledEntityRenderer::new);
 
         ShaderSwitcher.register();
+        PlainsGlassRenderer.registerShader();
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PLAINSGLASS, RenderLayer.getCutout());
+        BlockEntityRendererFactories.register(ModBlocks.PLAINS_GLASS_BE, ctx -> new PlainsGlassRenderer());
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> WindowEffects.tick());
 

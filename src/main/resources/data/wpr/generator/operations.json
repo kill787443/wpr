@@ -1,8 +1,12 @@
 [
-  { "structure": "wpr:operations_commons", "chance": 0, "rotate": true },
-  { "structure": "wpr:operations_gaybeds", "chance": 90, "rotate": true },
-  { "structure": "wpr:operations_idiotcrafting", "chance": 200, "rotate": true },
-  { "structure": "wpr:operations_lorematpat", "chance": 170, "rotate": true },
-  { "structure": "wpr:operations_mineshaft", "chance": 250, "rotate": true },
-  { "structure": "wpr:operations_wreckage", "chance": 60, "rotate": true }
+  { "structure": "wpr:operations_common", "chance": 0, "rotate": true },
+  { "structure": "wpr:operations_bedroom", "chance": 100, "rotate": true },
+  { "structure": "wpr:operations_base_stairs", "chance": 50, "rotate": true },
+  { "structure": "wpr:operations_debrisstairs", "chance": 50, "rotate": true },
+  { "structure": "wpr:operations_hallways", "chance": 50, "rotate": true },
+  { "structure": "wpr:operations_ladder_base", "chance": 50, "rotate": true },
+  { "structure": "wpr:operations_stairs1", "chance": 50, "rotate": true },
+  { "structure": "wpr:operations_stairs2_exit", "chance": 120, "rotate": true },
+  { "structure": "wpr:operations_stairs3", "chance": 50, "rotate": true },
+  { "structure": "wpr:operations_trap1_stairs", "chance": 50, "rotate": true }
 ]

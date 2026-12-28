@@ -4,7 +4,7 @@
     "srcrgb": "one",
     "dstrgb": "zero"
   },
-  "vertex": "wpr:san",
+  "vertex": "minecraft:blit",
   "fragment": "wpr:san",
   "attributes": [ "Position" ],
   "samplers": [

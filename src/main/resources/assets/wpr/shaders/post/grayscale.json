@@ -9,7 +9,7 @@
       "outtarget": "swap"
     },
     {
-      "name": "wpr:grayscale",
+      "name": "blit",
       "intarget": "swap",
       "outtarget": "minecraft:main"
     }
