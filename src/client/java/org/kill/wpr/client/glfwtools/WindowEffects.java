@@ -27,7 +27,7 @@ public class WindowEffects {
     static int totalTicks = 0;
     static boolean hasOrig;
 
-    public static void init() {
+    static void init() {
         client = MinecraftClient.getInstance();
         window = client.getWindow();
         windowHandle = window.getHandle();

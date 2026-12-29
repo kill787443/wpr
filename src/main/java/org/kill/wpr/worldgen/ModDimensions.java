@@ -81,4 +81,9 @@ public class ModDimensions {
             RegistryKeys.WORLD,
             Identifier.of("wpr", "sleep")
     );
+
+    public static final RegistryKey<World> MONUMENT = RegistryKey.of(
+            RegistryKeys.WORLD,
+            Identifier.of("wpr", "monument")
+    );
 }

@@ -1,0 +1,11 @@
+[
+  { "structure": "wpr:monument_common2", "chance": 0, "rotate": true },
+  { "structure": "wpr:monument_infestedtp", "chance": 250, "rotate": true },
+  { "structure": "wpr:monument_common4", "chance": 10, "rotate": true },
+  { "structure": "wpr:monument_common5", "chance": 5, "rotate": true },
+  { "structure": "wpr:monument_common6", "chance": 10, "rotate": true },
+  { "structure": "wpr:monument_common7", "chance": 5, "rotate": true },
+  { "structure": "wpr:monument_common8", "chance": 10, "rotate": true },
+  { "structure": "wpr:monument_fakeportal", "chance": 125, "rotate": true },
+  { "structure": "wpr:monument_nostalgiatp_trap", "chance": 400, "rotate": true }
+]

@@ -1,4 +1,4 @@
-package org.kill.wpr.insanity;
+package org.kill.wpr.loaders;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

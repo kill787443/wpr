@@ -13,5 +13,6 @@
   { "dimension": "wpr:beautiful", "y": 47},
   { "dimension": "wpr:jump", "y": 47},
   { "dimension": "wpr:sleep", "y": 47},
+  { "dimension": "wpr:monument", "y": 52},
   { "dimension": "wpr:oddity", "y": 44}
 ]

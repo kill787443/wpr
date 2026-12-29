@@ -2,6 +2,8 @@ package org.kill.wpr.insanity;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.network.ServerPlayerEntity;
+import org.kill.wpr.loaders.Rate;
+import org.kill.wpr.loaders.RateLoader;
 
 import java.util.Optional;
 

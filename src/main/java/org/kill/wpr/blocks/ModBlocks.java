@@ -11,6 +11,7 @@ import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.kill.wpr.worldgen.ModDimensions;
 
@@ -34,6 +35,8 @@ public class ModBlocks {
     public static final Block ODDITYTP;
     public static final Block OPERATIONSTP;
     public static final Block PLAINSGLASS;
+    public static final Block FAKECOBBLE;
+    public static final Block MONUMENTTP;
     public static final BlockEntityType<PlainsGlassBlockEntity> PLAINS_GLASS_BE;
 
     static {
@@ -87,6 +90,9 @@ public class ModBlocks {
                 .luminance(state -> 15)));
         Registry.register(Registries.ITEM, Identifier.of("wpr", "fakeportal"), new BlockItem(FAKEPORTAL, new Item.Settings()));
 
+        FAKECOBBLE = register("fakecobble", FakeBlock.create().build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "fakecobble"), new BlockItem(FAKECOBBLE, new Item.Settings()));
+
         JUMPMARKER = register("jumpmarker", MarkerBlock.create().build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "jumpmarker"), new BlockItem(JUMPMARKER, new Item.Settings()));
 
@@ -101,6 +107,9 @@ public class ModBlocks {
 
         OPERATIONSTP = register("operationstp", TPBlock.create().onEnter(ModDimensions.OPERATIONS).build());
         Registry.register(Registries.ITEM, Identifier.of("wpr", "operationstp"), new BlockItem(OPERATIONSTP, new Item.Settings()));
+
+        MONUMENTTP = register("monumenttp", TPBlock.create().onEnter(ModDimensions.MONUMENT).build());
+        Registry.register(Registries.ITEM, Identifier.of("wpr", "monumenttp"), new BlockItem(MONUMENTTP, new Item.Settings()));
 
         PLAINSGLASS = register("plainsglass", new PlainsGlassBlock(AbstractBlock.Settings.create().nonOpaque().strength(-1, 3600000).luminance(state -> 15)));
         Registry.register(Registries.ITEM, Identifier.of("wpr", "plainsglass"), new BlockItem(PLAINSGLASS, new Item.Settings()));

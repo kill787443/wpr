@@ -2,6 +2,7 @@ package org.kill.wpr;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -9,9 +10,10 @@ import net.minecraft.resource.ResourceType;
 import net.minecraft.util.Identifier;
 import org.kill.wpr.blocks.ModBlocks;
 import org.kill.wpr.entities.*;
-import org.kill.wpr.insanity.RateLoader;
+import org.kill.wpr.loaders.RateLoader;
 import org.kill.wpr.insanity.SanityTicker;
 import org.kill.wpr.locks.JumpInteractionLock;
+import org.kill.wpr.network.payloads.WindowEffectsPayload;
 import org.kill.wpr.sounds.ModSounds;
 import org.kill.wpr.spawners.FloralSpawner;
 import org.kill.wpr.spawners.OpticStalkSpawner;
@@ -20,8 +22,8 @@ import org.kill.wpr.spawners.UntellingSpawner;
 import org.kill.wpr.util.UpdateInfestedLight;
 import org.kill.wpr.util.UpdateInfestedSpeed;
 import org.kill.wpr.worldevents.*;
-import org.kill.wpr.worldgen.DestinationLoader;
-import org.kill.wpr.worldgen.GeneratorLoader;
+import org.kill.wpr.loaders.DestinationLoader;
+import org.kill.wpr.loaders.GeneratorLoader;
 import org.kill.wpr.worldgen.WorldGenerator;
 
 import static net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE;
@@ -50,5 +52,6 @@ public class Wpr implements ModInitializer {
         WprCommand.register();
         DreamManager.register();
         UpdateInfestedSpeed.register();
+        PayloadTypeRegistry.playS2C().register(WindowEffectsPayload.ID, WindowEffectsPayload.CODEC);
     }
 }

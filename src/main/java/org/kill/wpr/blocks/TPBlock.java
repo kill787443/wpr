@@ -10,8 +10,8 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
 import org.kill.wpr.util.SpawnUtil;
-import org.kill.wpr.worldgen.Destination;
-import org.kill.wpr.worldgen.DestinationLoader;
+import org.kill.wpr.loaders.Destination;
+import org.kill.wpr.loaders.DestinationLoader;
 
 import java.util.Optional;
 

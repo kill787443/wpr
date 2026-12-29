@@ -40,7 +40,7 @@ public class UntellingSpawner implements ServerTickEvents.EndWorldTick {
 
         if (entityExists) return;
 
-        if (world.getRandom().nextInt(100) != 0) {return;}
+        if (world.getRandom().nextInt(75) != 0) {return;}
 
         ServerPlayerEntity targetPlayer = players.get(world.getRandom().nextBetween(0, players.size() - 1));
         Random random = world.getRandom();
@@ -52,7 +52,7 @@ public class UntellingSpawner implements ServerTickEvents.EndWorldTick {
             int x = (int) (targetPlayer.getX() + Math.cos(angle) * distance);
             int z = (int) (targetPlayer.getZ() + Math.sin(angle) * distance);
 
-            BlockPos safePos = SpawnUtil.findSafeSpot(world, x, 42, z, 5);
+            BlockPos safePos = SpawnUtil.findSafeSpot(world, x, targetPlayer.getBlockY(), z, 5);
 
             if (safePos != null) {
                 UntellingChaseEntity entity = new UntellingChaseEntity(ModEntities.UNTELLINGCHASE, world);

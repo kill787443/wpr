@@ -12,8 +12,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
 import org.kill.wpr.util.SpawnUtil;
-import org.kill.wpr.worldgen.Destination;
-import org.kill.wpr.worldgen.DestinationLoader;
+import org.kill.wpr.loaders.Destination;
+import org.kill.wpr.loaders.DestinationLoader;
 
 import java.util.Optional;
 import java.util.Set;

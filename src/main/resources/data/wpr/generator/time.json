@@ -1,7 +1,8 @@
 [
   { "structure": "wpr:time_common", "chance": 0, "rotate": true },
   { "structure": "wpr:time_common_tree", "chance": 30, "rotate": true },
-  { "structure": "wpr:time_rare_basewreck", "chance": 90, "rotate": true },
+  { "structure": "wpr:time_rare_basewreck", "chance": 100, "rotate": true },
   { "structure": "wpr:time_rare_bigtree", "chance": 60, "rotate": true },
-  { "structure": "wpr:time_rare_bookoflore", "chance": 115, "rotate": true }
+  { "structure": "wpr:time_rare_bookoflore", "chance": 250, "rotate": true },
+  { "structure": "wpr:time_monumenttp", "chance": 500, "rotate": true }
 ]

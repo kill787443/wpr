@@ -1,4 +1,4 @@
-package org.kill.wpr.worldgen;
+package org.kill.wpr.loaders;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
