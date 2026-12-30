@@ -25,6 +25,14 @@
 					]
 				},
 				{
+					"name": "armorHead",
+					"parent": "Head",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 24, -4], "size": [8, 8, 8], "inflate": 0.5, "uv": [32, 0]}
+					]
+				},
+				{
 					"name": "Body",
 					"parent": "Waist",
 					"pivot": [0, 24, 0],
@@ -34,9 +42,17 @@
 					]
 				},
 				{
+					"name": "armorBody",
+					"parent": "Body",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 0.25, "uv": [16, 32]}
+					]
+				},
+				{
 					"name": "Right Arm",
 					"parent": "Waist",
-					"pivot": [-5, 22, 0],
+					"pivot": [-6, 24, 0],
 					"cubes": [
 						{"origin": [-8, 12, -2], "size": [4, 12, 4], "uv": [40, 16]},
 						{"origin": [-8, 12, -2], "size": [4, 12, 4], "inflate": 0.25, "uv": [40, 32]}
@@ -49,11 +65,27 @@
 					"rotation": [45, 0, 0]
 				},
 				{
+					"name": "Right Arm Armor",
+					"parent": "Right Arm",
+					"pivot": [-6, 24, 0],
+					"cubes": [
+						{"origin": [-8, 12, -2], "size": [4, 12, 4], "inflate": 0.25, "uv": [40, 32]}
+					]
+				},
+				{
 					"name": "Left Arm",
 					"parent": "Waist",
-					"pivot": [5, 22, 0],
+					"pivot": [6, 24, 0],
 					"cubes": [
 						{"origin": [4, 12, -2], "size": [4, 12, 4], "uv": [32, 48]},
+						{"origin": [4, 12, -2], "size": [4, 12, 4], "inflate": 0.25, "uv": [48, 48]}
+					]
+				},
+				{
+					"name": "Left Arm Armor",
+					"parent": "Left Arm",
+					"pivot": [6, 24, 0],
+					"cubes": [
 						{"origin": [4, 12, -2], "size": [4, 12, 4], "inflate": 0.25, "uv": [48, 48]}
 					]
 				},
@@ -71,11 +103,27 @@
 					]
 				},
 				{
+					"name": "Right Leg Armor",
+					"parent": "Right Leg",
+					"pivot": [-1.9, 12, 0],
+					"cubes": [
+						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 0.25, "uv": [0, 32]}
+					]
+				},
+				{
 					"name": "Left Leg",
 					"parent": "legs",
 					"pivot": [1.9, 12, 0],
 					"cubes": [
 						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "uv": [16, 48]},
+						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 0.25, "uv": [0, 48]}
+					]
+				},
+				{
+					"name": "Left Leg Armor",
+					"parent": "Left Leg",
+					"pivot": [1.9, 12, 0],
+					"cubes": [
 						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 0.25, "uv": [0, 48]}
 					]
 				}

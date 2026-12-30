@@ -1,0 +1,11 @@
+{
+  "structures": [
+    { "structure": "wpr:chestdwellrtower", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 150,
+    "separation": 50,
+    "salt": 787443
+  }
+}

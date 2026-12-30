@@ -6,7 +6,7 @@
   "description": "where are you right now",
   "authors": [],
   "contact": {},
-  "license": "GPL-3.0",
+  "license": "ARR",
   "icon": "assets/wpr/icon.png",
   "environment": "*",
   "entrypoints": {
@@ -31,6 +31,8 @@
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "geckolib": ">=4.9.6",
-    "satin": "2.0.0"
+    "satin": "2.0.0",
+    "fp_pal": "1.1.1",
+    "player_animation_library": "1.1.7+mc.1.21.1"
   }
 }

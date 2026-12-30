@@ -1,0 +1,11 @@
+{
+  "structures": [
+    { "structure": "wpr:house2many", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 150,
+    "separation": 25,
+    "salt": 787443
+  }
+}

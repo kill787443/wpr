@@ -19,6 +19,12 @@ public class FakeBlock extends Block {
         return 15;
     }
 
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+        return VoxelShapes.empty();
+    }
+
+
     public static BlockSettings create() {
         return new BlockSettings();
     }
@@ -29,8 +35,7 @@ public class FakeBlock extends Block {
                 .dropsNothing()
                 .allowsSpawning(Blocks::never)
                 .suffocates(Blocks::never)
-                .blockVision(Blocks::never)
-                .noCollision();
+                .blockVision(Blocks::never);
 
         public BlockSettings mapColor(MapColor color) {
             base.mapColor(color);

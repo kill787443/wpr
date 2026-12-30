@@ -65,7 +65,7 @@ public class WprClient implements ClientModInitializer {
             }
         });
 
-        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new DestinationLoader());
+        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new DistanceLoader());
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (MinecraftClient.getInstance().player == null) {
@@ -79,7 +79,7 @@ public class WprClient implements ClientModInitializer {
 
             if (render.isEmpty()) return;
 
-            MinecraftClient.getInstance().options.getViewDistance().setValue(render.get().distance());
+            if (render.get().distance() != MinecraftClient.getInstance().options.getViewDistance().getValue()) {MinecraftClient.getInstance().options.getViewDistance().setValue(render.get().distance());}
         });
     }
 }

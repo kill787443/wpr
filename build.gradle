@@ -42,6 +42,11 @@ repositories {
         url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
     }
     maven { url = "https://api.modrinth.com/maven" }
+    mavenCentral()
+    maven {
+        name = "RedlanceMinecraft"
+        url = uri("https://repo.redlance.org/public")
+    }
 }
 
 dependencies {
@@ -57,6 +62,10 @@ dependencies {
     include "software.bernie.geckolib:geckolib-fabric-1.21.1:4.9.6"
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    modImplementation("com.zigythebird.playeranim:PlayerAnimationLibFabric:${pal_version}")
+
+    modImplementation("maven.modrinth:fp_pal:1.1.1-fabric+1.21.1")
 }
 
 processResources {

@@ -1,0 +1,7 @@
+[
+  { "structure": "wpr:truthplainnum1", "chance": 0, "rotate": true },
+  { "structure": "wpr:truthplain2tree", "chance": 100, "rotate": true },
+  { "structure": "wpr:truth3trees", "chance": 100, "rotate": true },
+  { "structure": "wpr:truthbutcherhouse", "chance": 250, "rotate": true },
+  { "structure": "wpr:truthdeadknightshouse", "chance": 500, "rotate": true }
+]
