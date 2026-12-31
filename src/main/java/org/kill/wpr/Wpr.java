@@ -49,7 +49,6 @@ public class Wpr implements ModInitializer {
         ServerTickEvents.END_WORLD_TICK.register(new JumpEvent());
         SanityTicker.register();
         JumpInteractionLock.register();
-        ALLOW_DAMAGE.register(new FallTp());
         ALLOW_DAMAGE.register(new ExitTp());
         WprCommand.register();
         DreamManager.register();
