@@ -8,6 +8,8 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.TeleportTarget;
+import org.kill.wpr.dream.Dream;
+import org.kill.wpr.dream.DreamManager;
 import org.kill.wpr.hallucination.Hallucination;
 import org.kill.wpr.insanity.SanityState;
 import org.kill.wpr.util.SpawnUtil;
@@ -35,7 +37,30 @@ public class SleepTeleporter {
         double dreamChance = 0.01 + insanity * 0.00006;
         if (player.getRandom().nextDouble() < dreamChance) {
             player.wakeUp(true, true);
-            if (player.getRandom().nextInt(6) != 5) {if (DreamManager.startDream(player)) return;} else {if (Hallucination.enter(player, 0, ModDimensions.SLEEP)) return;}
+            if (player.getRandom().nextInt(6) != 5) {
+                if (DreamManager.startDream(player, Dream.TRUTH)) return;
+            }
+        }
+
+        if (player.getRandom().nextDouble() < dreamChance) {
+            player.wakeUp(true, true);
+            if (player.getRandom().nextInt(6) != 5) {
+                if (DreamManager.startDream(player, Dream.SLEEP)) return;
+            }
+        }
+
+        if (player.getRandom().nextDouble() < dreamChance) {
+            player.wakeUp(true, true);
+            if (player.getRandom().nextInt(6) != 5) {
+                if (DreamManager.startDream(player, Dream.JUMP)) return;
+            }
+        }
+
+        if (player.getRandom().nextDouble() < dreamChance) {
+            player.wakeUp(true, true);
+            if (player.getRandom().nextInt(6) != 5) {
+                if (DreamManager.startDream(player, Dream.FOREST)) return;
+            }
         }
 
         if (player.getWorld().getRandom().nextInt(10) != 0) return;

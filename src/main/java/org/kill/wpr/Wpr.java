@@ -9,6 +9,8 @@ import net.minecraft.registry.Registry;
 import net.minecraft.resource.ResourceType;
 import net.minecraft.util.Identifier;
 import org.kill.wpr.blocks.ModBlocks;
+import org.kill.wpr.dream.DreamManager;
+import org.kill.wpr.dream.ExitTp;
 import org.kill.wpr.entities.*;
 import org.kill.wpr.loaders.RateLoader;
 import org.kill.wpr.insanity.SanityTicker;
@@ -48,7 +50,7 @@ public class Wpr implements ModInitializer {
         SanityTicker.register();
         JumpInteractionLock.register();
         ALLOW_DAMAGE.register(new FallTp());
-        ALLOW_DAMAGE.register(new SleepTp());
+        ALLOW_DAMAGE.register(new ExitTp());
         WprCommand.register();
         DreamManager.register();
         UpdateInfestedSpeed.register();

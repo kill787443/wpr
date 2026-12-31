@@ -1,4 +1,4 @@
-package org.kill.wpr.worldevents;
+package org.kill.wpr.dream;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -12,11 +12,15 @@ import org.kill.wpr.worldgen.ModDimensions;
 import java.util.*;
 
 public class DreamManager {
-    private static final Map<UUID, Integer> DREAMERS = new HashMap<>();
-    private static final int DREAM_TICKS = 300; // 15 seconds
+    private static final Map<UUID, Session> DREAMERS = new HashMap<>();
+    private record Session(Dream dream, int ticksLeft) {}
 
-    public static boolean startDream(ServerPlayerEntity player) {
-        if (Hallucination.enter(player, 0, ModDimensions.FOREST)) {DREAMERS.put(player.getUuid(), DREAM_TICKS); return true;} else {return false;}
+    public static boolean startDream(ServerPlayerEntity player, Dream dream) {
+        if (Hallucination.enter(player, 0, dream.dimension)) {
+            DREAMERS.put(player.getUuid(), new Session(dream, dream.durationTicks));
+            return true;
+        }
+        return false;
     }
 
     public static void register() {
@@ -24,12 +28,10 @@ public class DreamManager {
             List<UUID> finished = new ArrayList<>();
 
             for (UUID key : DREAMERS.keySet()) {
-                 int ticksLeft = DREAMERS.get(key);
-
-                 if (ticksLeft == 0) {finished.add(key); continue;}
-
-                 ticksLeft--;
-                 DREAMERS.put(key, ticksLeft);
+                Session session = DREAMERS.get(key);
+                if (session.dream().durationTicks == -1) continue;
+                if (session.ticksLeft() == 0) { finished.add(key); continue; }
+                DREAMERS.put(key, new Session(session.dream(), session.ticksLeft() - 1));
             }
 
             for (UUID uuid : finished) {
@@ -40,11 +42,9 @@ public class DreamManager {
 
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
             if (entity instanceof ServerPlayerEntity player
-                    && player.getWorld().getRegistryKey().equals(ModDimensions.FOREST)
+                    && DREAMERS.containsKey(player.getUuid())
                     && HallucinationState.get(player.getServer()).has(player.getUuid())) {
-                SanityState state = SanityState.get(player.getServer());
-
-                state.add(player.getUuid(), 1000);
+                SanityState.get(player.getServer()).add(player.getUuid(), 1000);
                 wake(player);
                 return false;
             }
@@ -53,9 +53,11 @@ public class DreamManager {
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayerEntity player = handler.player;
-            if (player.getWorld().getRegistryKey().equals(ModDimensions.FOREST)
-                    && HallucinationState.get(server).has(player.getUuid())) {
-                DREAMERS.put(player.getUuid(), DREAM_TICKS);
+            for (Dream dream : Dream.values()) {
+                if (player.getWorld().getRegistryKey().equals(dream.dimension)
+                        && HallucinationState.get(server).has(player.getUuid())) {
+                    DREAMERS.put(player.getUuid(), new Session(dream, dream.durationTicks));
+                }
             }
         });
     }
@@ -63,6 +65,5 @@ public class DreamManager {
     private static void wake(ServerPlayerEntity player) {
         DREAMERS.remove(player.getUuid());
         Hallucination.exit(player);
-        player.getServer().getOverworld().setTimeOfDay(1000);
     }
 }
