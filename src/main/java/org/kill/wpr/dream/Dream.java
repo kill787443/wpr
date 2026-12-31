@@ -7,7 +7,7 @@ import org.kill.wpr.worldgen.ModDimensions;
 public enum Dream {
     FOREST(ModDimensions.FOREST, 300),
     SLEEP(ModDimensions.SLEEP, -1),
-    TRUTH(ModDimensions.SLEEP, 12000),
+    TRUTH(ModDimensions.TRUTH, 12000),
     JUMP(ModDimensions.JUMP,  -1);
 
     public final RegistryKey<World> dimension;
