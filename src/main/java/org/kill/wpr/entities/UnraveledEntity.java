@@ -7,6 +7,7 @@ import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.RangedAttackMob;
+import net.minecraft.entity.ai.TargetPredicate;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
@@ -29,6 +30,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.math.Box;
 import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
@@ -41,10 +43,16 @@ import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
+import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
+
 public class UnraveledEntity extends HostileEntity implements GeoEntity, RangedAttackMob {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean hasPoisoned = false;
     private boolean hasSlowness = false;
+    private boolean hasHit = false;
+    private boolean overrideShoot = false;
     private int ticker = 0;
     private ItemStack sword;
 
@@ -105,15 +113,14 @@ public class UnraveledEntity extends HostileEntity implements GeoEntity, RangedA
         hasPoisoned = attacking.hasStatusEffect(StatusEffects.POISON);
         hasSlowness = attacking.hasStatusEffect(StatusEffects.SLOWNESS);
 
-        if ((!hasSlowness || !hasPoisoned) && ticker % 30 == 0 && this.canSee(attacking)) {
+        if (squaredDistanceTo(attacking) >= 8 && ticker % 30 == 0 && this.canSee(attacking)) {
+            overrideShoot = true;
             this.tryAttack(attacking);
         }
 
-        // if (hasSlowness && hasPoisoned && squaredDistanceTo(attacking) >= 8 && ticker % 30 == 0 && this.canSee(attacking)) this.tryAttack(attacking);
-
         if (sword == null) {return;}
 
-        if (hasSlowness && hasPoisoned && ticker % 5 == 0 && !hand.isOf(sword.getItem())) equipStack(EquipmentSlot.MAINHAND, sword.copy());
+        if (ticker % 5 == 0 && !hand.isOf(sword.getItem()) && squaredDistanceTo(attacking) < 8) equipStack(EquipmentSlot.MAINHAND, sword.copy());
     }
 
     @Override
@@ -176,8 +183,7 @@ public class UnraveledEntity extends HostileEntity implements GeoEntity, RangedA
 
     @Override
     public boolean tryAttack(Entity target) {
-        boolean shouldShoot = !(hasSlowness && hasPoisoned);
-        if (shouldShoot && target instanceof LivingEntity livingTarget) {
+        if (overrideShoot && target instanceof LivingEntity livingTarget) {
             if (!this.getWorld().isClient) {
                 equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
                 this.lookAt(EntityAnchorArgumentType.EntityAnchor.EYES, target.getEyePos());
@@ -185,11 +191,13 @@ public class UnraveledEntity extends HostileEntity implements GeoEntity, RangedA
                 this.shootAt(livingTarget, 1.0F);
 
                 triggerAnim("attackbow_controller", "attackbow");
+                overrideShoot = false;
                 return true;
             }
         }
 
         triggerAnim("attack_controller", "attack");
+        hasHit = true;
         return super.tryAttack(target);
     }
 
@@ -209,12 +217,12 @@ public class UnraveledEntity extends HostileEntity implements GeoEntity, RangedA
                     new PotionContentsComponent(Potions.LONG_SLOWNESS)
             );
         }
-        /*else {
+        else {
             arrowstack.set(
                     DataComponentTypes.POTION_CONTENTS,
                     new PotionContentsComponent(Potions.STRONG_HARMING)
             );
-        }*/
+        }
         return arrowstack;
     }
 

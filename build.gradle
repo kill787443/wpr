@@ -63,9 +63,7 @@ dependencies {
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    modImplementation("com.zigythebird.playeranim:PlayerAnimationLibFabric:${pal_version}")
-
-    modImplementation("maven.modrinth:fp_pal:1.1.1-fabric+1.21.1")
+    //modImplementation("com.zigythebird.playeranim:PlayerAnimationLibFabric:${pal_version}")
 }
 
 processResources {

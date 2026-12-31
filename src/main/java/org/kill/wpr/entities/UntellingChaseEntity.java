@@ -64,10 +64,10 @@ public class UntellingChaseEntity extends PathAwareEntity implements GeoEntity {
 
     @Override
     protected void initGoals() {
-        this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
+        this.targetSelector.add(1, new ActiveTargetGoal<>(this, UnraveledEntity.class, true));
 
         this.goalSelector.add(2, new MeleeAttackGoal(this, 1.2, false));
-        this.goalSelector.add(3, new LookAtEntityGoal(this, PlayerEntity.class, 100));
+        this.goalSelector.add(3, new LookAtEntityGoal(this, UnraveledEntity.class, 100));
     }
 
     @Override
