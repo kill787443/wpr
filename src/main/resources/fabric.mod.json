@@ -31,8 +31,6 @@
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "geckolib": ">=4.9.6",
-    "satin": "2.0.0",
-    "player_animation_library": "1.1.7+mc.1.21.1",
-    "firstperson": "2.8.0"
+    "satin": "2.0.0"
   }
 }
